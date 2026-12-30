@@ -31,10 +31,23 @@ fn parse_mcp_auth_token(args: &[String]) -> Option<String> {
 fn main() {
     tauri_app_lib::config::init_env();
     let args: Vec<String> = std::env::args().collect();
+    // The Windows uninstaller: remove the app's own files from a library folder the person chose.
+    if let Some(folder) = args
+        .iter()
+        .position(|arg| arg == "--erase-library")
+        .and_then(|flag| args.get(flag + 1))
+    {
+        let result = tauri_app_lib::library::erase_for_uninstall(std::path::Path::new(folder));
+        if let Err(error) = &result {
+            eprintln!("{error}");
+        }
+        std::process::exit(i32::from(result.is_err()));
+    }
     let mcp_write = args.iter().any(|arg| arg == "--mcp-write");
     if args.iter().any(|arg| arg == "--mcp") {
         let data_dir = tauri_app_lib::paths::resolve_data_dir_info().path;
         tauri_app_lib::paths::ensure_data_layout(&data_dir).ok();
+        tauri_app_lib::library_lock::hold(&data_dir);
         let db_path = tauri_app_lib::paths::db_path(&data_dir);
         let auth_token = parse_mcp_auth_token(&args);
 
@@ -51,6 +64,7 @@ fn main() {
     } else if let Some(headless) = tauri_app_lib::research::parse_headless_args(&args) {
         let data_dir = tauri_app_lib::paths::resolve_data_dir_info().path;
         tauri_app_lib::paths::ensure_data_layout(&data_dir).ok();
+        tauri_app_lib::library_lock::hold(&data_dir);
 
         let rt = match tokio::runtime::Runtime::new() {
             Ok(rt) => rt,

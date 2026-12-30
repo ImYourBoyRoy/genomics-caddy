@@ -91,7 +91,12 @@ if (
 if (tauriConf?.bundle?.windows?.nsis?.installMode !== "both") {
   problems.push("src-tauri/tauri.conf.json windows.nsis.installMode must be both");
 }
-mustContain("src-tauri/windows/hooks.nsh", "LOCALAPPDATA\\Genomics Caddy");
+// Libraries are deleted only on request, and the hint Rust writes is UTF-16LE.
+mustContain("src-tauri/windows/hooks.nsh", "$DeleteAppDataCheckboxState = 1");
+mustContain("src-tauri/windows/hooks.nsh", "ReadEnvStr $R6 LOCALAPPDATA");
+mustContain("src-tauri/windows/hooks.nsh", "$R6\\Genomics Caddy");
+mustContain("src-tauri/windows/hooks.nsh", "FileReadUTF16LE");
+mustContain("src-tauri/windows/hooks.nsh", "--erase-library");
 mustContain("src-tauri/windows/hooks.nsh", "uninstall-library.txt");
 mustContain(".github/workflows/release.yml", "package_windows_portable.mjs");
 mustContain(".github/workflows/release.yml", "package_macos_folder_dmg.sh");

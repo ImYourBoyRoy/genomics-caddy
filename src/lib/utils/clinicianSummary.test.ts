@@ -3,9 +3,15 @@ import type { EvaluatedMarker, GeneratedReport, GenomeSample, GenomeWideClinVarA
 import {
   buildClinicianSummary,
   clinicianAtAGlance,
+  clinicianClinvarNote,
   clinicianClinvarOverflowText,
+  clinicianPgxLimit,
   clinicianPriorityOverflowText,
   clinicianTestsFootnote,
+  COUNSELOR_LAB_NOTE,
+  counselorLabRequests,
+  counselorOverflowText,
+  needsLabHandoff,
   readableComponents,
   renderClinicianSummaryMarkdown,
   reportedContextRows,
@@ -303,9 +309,59 @@ describe('genetic counselor handoff', () => {
     expect(markdown).toContain('What changed');
     expect(markdown).toContain('Uncertain significance → Likely pathogenic (more concerning)');
     expect(markdown).toContain('reflects ClinVar, not your DNA');
+    // No ClinVar row to confirm, but a changed finding still goes to a clinical lab.
+    expect(changed.clinvar).toEqual([]);
+    expect(needsLabHandoff(changed.counselor)).toBe(true);
+    expect(markdown).toContain(COUNSELOR_LAB_NOTE);
 
     const quiet = buildClinicianSummary({ report: reportWith([]), sample, contextLines: [] });
     expect(renderClinicianSummaryMarkdown(quiet).join('\n')).not.toContain('Genetic counselor handoff');
+  });
+});
+
+describe('clinician summary call type', () => {
+  function build(extra: Record<string, unknown>, associations: GenomeWideClinVarAssociation[] = [clinvar({ rsid: 'rs-a' })]) {
+    const report = {
+      generated_at: '2026-01-01T00:00:00.000Z',
+      genomewide_clinvar: { associations },
+      sections: [],
+      ...extra,
+    } as unknown as GeneratedReport;
+    return buildClinicianSummary({ report, sample, contextLines: [] });
+  }
+
+  it('never calls a sequencing file a consumer array, also when the gene screen did not run', () => {
+    const provenance = { liftover_mapped_rows: 0, liftover_unmapped_rows: 0, diagnostics: { vendor: 'Synthetic', format: 'VCF' } };
+    for (const extra of [{ source_capability: { data_kind: 'vcf' } }, { import_provenance: provenance }]) {
+      const summary = build(extra);
+      expect(summary.callType).toBe('sequencing');
+      expect(summary.counselor.confirmations[0].callSource).toBe('Sequencing file (exome or genome VCF) call');
+      const wording = [...summary.readingGuide, clinicianClinvarNote(summary), clinicianPgxLimit(summary)].join(' ');
+      expect(wording).not.toMatch(/consumer.array|array call/i);
+      expect(wording).toContain('sequencing');
+    }
+  });
+
+  it('keeps the array wording for an array file', () => {
+    const summary = build({ source_capability: { data_kind: 'consumer_array' } });
+    expect(summary.callType).toBe('array');
+    expect(summary.readingGuide[0]).toContain('consumer-array call');
+    expect(clinicianClinvarNote(summary)).toContain('consumer array');
+    expect(clinicianPgxLimit(summary)).toContain('An array call');
+  });
+
+  it('groups the lab requests by type of call and names every variant, including those past the table cap', () => {
+    const associations = Array.from({ length: 14 }, (_, index) =>
+      clinvar({ rsid: `rs-${index}`, variation_id: String(index), gene_symbol: `GENE${index}` }));
+    const summary = build({}, associations);
+    const requests = counselorLabRequests(summary.counselor);
+
+    expect(summary.clinvar).toHaveLength(5);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].findings).toHaveLength(12);
+    expect(new Set(requests[0].findings).size).toBe(12);
+    expect(requests[0].findings).toContain('GENE0 rs-0');
+    expect(counselorOverflowText(summary.counselor)).toBe('2 more variants are not listed here.');
   });
 });
 

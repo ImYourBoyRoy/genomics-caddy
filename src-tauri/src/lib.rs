@@ -69,6 +69,7 @@ mod agent_ui;
 mod agent_ui_capture;
 mod agent_ui_endpoint;
 pub mod app_log;
+pub mod busy;
 pub mod chatgpt;
 pub mod config;
 pub mod db;
@@ -80,6 +81,8 @@ pub mod frequency_guard;
 pub mod gene_screen;
 pub mod inference_host;
 pub mod library;
+pub mod library_lock;
+mod library_notice;
 mod portable_update;
 pub mod liftover;
 pub mod mcp;
@@ -99,6 +102,8 @@ mod report_marker_fixtures;
 pub mod research;
 mod service_ops;
 mod stream_control;
+#[cfg(any(target_os = "macos", test))]
+mod webview_storage;
 
 use db::{DbSnpRecord, SampleInfo};
 use sha2::{Digest, Sha256};
@@ -230,12 +235,22 @@ async fn select_directory() -> Result<Option<String>, String> {
     Ok(folder.map(|p| p.to_string_lossy().to_string()))
 }
 
+/// The records the last file check parsed, waiting for the matching import.
+static CHECKED_IMPORT: parser::CheckedImport = parser::CheckedImport::new();
+
+/// The person cancelled after the check: free the parsed records now.
+#[tauri::command]
+fn discard_genome_check() {
+    CHECKED_IMPORT.clear();
+}
+
 #[tauri::command]
 async fn inspect_genome(app: AppHandle, file_path: String) -> Result<GenomeImportPreview, String> {
     config::validate_import_path(&file_path)?;
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
+        CHECKED_IMPORT.clear();
         emit_import_progress(&app, 5, "Checking the coordinate map...");
         drop(load_required_liftover_engine(&data_dir, &db_path)?);
         let source_path = Path::new(&file_path);
@@ -252,10 +267,15 @@ async fn inspect_genome(app: AppHandle, file_path: String) -> Result<GenomeImpor
                     .to_string(),
             );
         }
+        let diagnostics = parsed.diagnostics.clone();
+        CHECKED_IMPORT.store(
+            parser::SourceIdentity::of(source_path, source_file_sha256.clone())?,
+            parsed,
+        );
         Ok(GenomeImportPreview {
             source_file_name: source_file_name(source_path),
             source_file_sha256,
-            diagnostics: parsed.diagnostics,
+            diagnostics,
             liftover_available: true,
         })
     })
@@ -451,6 +471,7 @@ async fn get_marker_pack_status(app: AppHandle) -> Result<MarkerPackStatus, Stri
 
 #[tauri::command]
 async fn reset_marker_pack(app: AppHandle, pack_id: String) -> Result<bool, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || pack_refresh::reset_pack(&data_dir, &pack_id))
         .await
@@ -463,6 +484,7 @@ async fn restore_marker_pack_backup(
     backup_name: String,
     file: String,
 ) -> Result<(), String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || {
         pack_refresh::restore_backup(&data_dir, &backup_name, &file)
@@ -482,6 +504,7 @@ async fn check_marker_pack_update(app: AppHandle) -> Result<pack_update::UpdateC
 
 #[tauri::command]
 async fn apply_marker_pack_update(app: AppHandle) -> Result<pack_update::ApplyResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     tauri::async_runtime::spawn_blocking(move || pack_update::apply_staged_update(&data_dir))
         .await
@@ -916,27 +939,36 @@ async fn import_genome(
     let running = RunningImport::start();
     tauri::async_runtime::spawn_blocking(move || {
         let _running = running;
+        let _job = crate::busy::JobGuard::start()?;
         emit_import_progress(&app_handle, 2, "Loading file...");
         let data_dir = get_data_dir(&app_handle);
         let db_path = paths::db_path(&data_dir);
         let liftover_engine = load_required_liftover_engine(&data_dir, &db_path)?;
         let source_path = Path::new(&file_path);
         let source_file_sha256 = sha256_file(source_path)?;
+        let checked = CHECKED_IMPORT.take(&parser::SourceIdentity::of(
+            source_path,
+            source_file_sha256.clone(),
+        )?);
         if source_file_sha256 != expected_source_file_sha256 {
             return Err(
                 "The DNA export changed after its local check; check it again before importing."
                     .to_string(),
             );
         }
-        let app_clone = app_handle.clone();
-        let parsed = parser::parse_dna_file_with_metadata(&file_path, move |status| {
-            emit_import_progress(&app_clone, 15, status);
-        })?;
-
-        let post_parse_sha256 = sha256_file(source_path)?;
-        if source_file_sha256 != post_parse_sha256 {
-            return Err("The DNA export changed while it was being read; import was cancelled.".to_string());
-        }
+        let parsed = if let Some(parsed) = checked {
+            emit_import_progress(&app_handle, 15, "Using the records from the file check...");
+            parsed
+        } else {
+            let app_clone = app_handle.clone();
+            let parsed = parser::parse_dna_file_with_metadata(&file_path, move |status| {
+                emit_import_progress(&app_clone, 15, status);
+            })?;
+            if source_file_sha256 != sha256_file(source_path)? {
+                return Err("The DNA export changed while it was being read; import was cancelled.".to_string());
+            }
+            parsed
+        };
         let import_id = format!(
             "import-{}-{}",
             std::time::SystemTime::now()
@@ -989,6 +1021,7 @@ async fn import_genome(
         )?;
 
         // The profile is saved from here on: nothing below may report the import as failed.
+        drop(parsed);
         emit_import_progress(&app_handle, 96, "Building variant placement index...");
         let index_progress = |done: u64, total: u64| {
             let step = (done * 3).checked_div(total).unwrap_or(0).min(3) as u32;
@@ -1150,6 +1183,10 @@ const CLINVAR_OPTIMIZATION_WAIT: std::time::Duration = std::time::Duration::from
 /// because both would otherwise fight over the same multi-gigabyte file and the report would be slower than either alone.
 fn start_clinvar_report_index_step(data_dir: PathBuf) {
     std::thread::spawn(move || {
+        // Keeps Move and Erase away from clinvar.db while it is being rewritten.
+        let Ok(_job) = busy::JobGuard::start() else {
+            return;
+        };
         let Some(_work) = offline::try_begin_reference_work() else {
             app_log::log("REPORT_INDEXES", "Skipped: a reference download or import is running; trying again at the next start.");
             return;
@@ -1227,6 +1264,7 @@ async fn generate_report(
     template_json: String,
     force_refresh: Option<bool>,
 ) -> Result<serde_json::Value, String> {
+    let _job = busy::JobGuard::start()?;
     let force_refresh = force_refresh.unwrap_or(false);
     let mut clock = report_timing::PhaseClock::new(sample_id);
     app_log::log(
@@ -1410,6 +1448,7 @@ async fn generate_report(
 
 #[tauri::command]
 async fn delete_sample(app: AppHandle, sample_id: i64) -> Result<(), String> {
+    let _job = crate::busy::JobGuard::start()?;
     let db_path = get_db_path(&app);
     let data_dir = get_data_dir(&app);
     // The saved report is derived from this profile's genotype data: remove it first, so it is gone even if the
@@ -1470,7 +1509,9 @@ async fn download_chain_file(app: AppHandle) -> Result<(), String> {
         Some(&app),
     )
     .await?;
-    if result.errors.is_empty() {
+    if !result.cancelled.is_empty() {
+        Err("Download stopped.".to_string())
+    } else if result.errors.is_empty() {
         drop(load_required_liftover_engine(&data_dir, &db_path)?);
         Ok(())
     } else {
@@ -2498,6 +2539,9 @@ fn get_mcp_tools() -> Result<serde_json::Value, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     config::init_env();
+    // Before the builder: the window, and its localStorage, are created before `setup` runs.
+    #[cfg(target_os = "macos")]
+    webview_storage::migrate_before_first_window();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -2596,6 +2640,9 @@ pub fn run() {
             library::set_library_dir,
             library::reset_library_dir,
             library::erase_library_data,
+            library_notice::get_library_notice,
+            library_notice::import_older_library,
+            library_notice::cancel_library_move,
             portable_update::get_update_channel,
             portable_update::set_update_in_progress,
             portable_update::apply_portable_update,
@@ -2611,6 +2658,7 @@ pub fn run() {
             import_genome,
             close_during_import,
             inspect_genome,
+            discard_genome_check,
             get_samples,
             query_rsids,
             query_region,

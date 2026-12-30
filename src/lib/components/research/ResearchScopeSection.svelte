@@ -32,6 +32,7 @@
     onScopeChange?: (scope: ResearchScopeConfig) => void;
     onLog?: (msg: string) => void;
     onGnomadReadyChange?: (ready: boolean) => void;
+    onShowDatabases?: () => void;
   }
 
   let {
@@ -43,6 +44,7 @@
     onScopeChange,
     onLog,
     onGnomadReadyChange,
+    onShowDatabases,
   }: Props = $props();
 
   let refStatus = $state<ReferenceStatus | null>(null);
@@ -458,7 +460,7 @@
         <p class="gnomad-fast-note">gnomAD is off — enable above or use Supplement missing after a fast sweep.</p>
       {/if}
 
-      <OfflineDataPanel {selectedSample} {onLog} disabled={sweepRunning} />
+      <OfflineDataPanel {selectedSample} {onLog} disabled={sweepRunning} {onShowDatabases} />
     </section>
   </div>
 </div>

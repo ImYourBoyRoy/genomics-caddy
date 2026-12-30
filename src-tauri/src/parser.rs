@@ -9,6 +9,7 @@ Responsibilities:
 - Preserve no-call values while reporting malformed and duplicate rows.
 - Normalize chromosome aliases without silently accepting unknown contigs.
 - Produce privacy-safe import diagnostics and provenance metadata.
+- Hold the file check's parse in memory for the import that follows it (`CheckedImport`).
 Coordinate contract:
 - Vendor positions are 1-based inclusive and remain 1-based in SnpRecord.
 - Liftover converts the input to 0-based half-open chain coordinates and
@@ -20,7 +21,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::time::SystemTime;
 
 const MAX_DETECTION_LINES: usize = 200;
 const MAX_ZIP_ENTRIES: usize = 32;
@@ -99,6 +102,65 @@ pub struct ParsedGenome {
     /// Carried SNVs and indels from a sequencing VCF. Empty for array exports.
     pub sequence_variants: Vec<crate::vcf::SequenceVariant>,
     pub structural_variants: Vec<crate::vcf::StructuralVariant>,
+}
+
+/// The exact file a check parsed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SourceIdentity {
+    path: PathBuf,
+    size: u64,
+    modified: Option<SystemTime>,
+    sha256: String,
+}
+
+impl SourceIdentity {
+    /// `sha256` is the hash of the content the caller just read.
+    pub fn of(path: &Path, sha256: String) -> Result<Self, String> {
+        let metadata = std::fs::metadata(path).map_err(|e| format!("Failed to read the import file: {e}"))?;
+        Ok(Self {
+            path: path.to_path_buf(),
+            size: metadata.len(),
+            modified: metadata.modified().ok(),
+            sha256,
+        })
+    }
+}
+
+/// The parse made by the last file check, so the import that follows does not read and parse the
+/// file a second time. It holds genotypes: it lives in memory only, is never written or logged, and
+/// is dropped when an import asks for it, the next check starts or the person cancels.
+pub struct CheckedImport(Mutex<Option<(SourceIdentity, ParsedGenome)>>);
+
+impl CheckedImport {
+    pub const fn new() -> Self {
+        Self(Mutex::new(None))
+    }
+
+    fn slot(&self) -> MutexGuard<'_, Option<(SourceIdentity, ParsedGenome)>> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub fn store(&self, source: SourceIdentity, parsed: ParsedGenome) {
+        *self.slot() = Some((source, parsed));
+    }
+
+    /// The stored parse when it is of exactly `source`. The slot is emptied either way.
+    pub fn take(&self, source: &SourceIdentity) -> Option<ParsedGenome> {
+        self.slot()
+            .take()
+            .filter(|(checked, _)| checked == source)
+            .map(|(_, parsed)| parsed)
+    }
+
+    pub fn clear(&self) {
+        *self.slot() = None;
+    }
+}
+
+impl Default for CheckedImport {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 /// Import labels for array exports whose layout is recognised but whose producer the file does not state.
@@ -205,6 +267,18 @@ fn normalize_header_field(value: &str) -> String {
         .trim_matches('"')
         .to_ascii_lowercase()
         .replace([' ', '_', '-'], "")
+}
+
+/// `normalize_header_field(value) == word` without allocating, for the check made on every row.
+fn header_field_is(value: &str, word: &str) -> bool {
+    value
+        .trim()
+        .trim_start_matches('#')
+        .trim_matches('"')
+        .chars()
+        .filter(|c| !matches!(c, ' ' | '_' | '-'))
+        .map(|c| c.to_ascii_lowercase())
+        .eq(word.chars())
 }
 
 fn split_probe_line(line: &str) -> Vec<String> {
@@ -472,8 +546,9 @@ pub(crate) fn normalize_chromosome(chr: &str) -> Option<String> {
         "25" => "X",
         "26" => "MT",
         "M" => "MT",
-        value if (1..=22).any(|number| value == number.to_string()) => value,
-        "X" | "Y" | "MT" => clean.as_str(),
+        // Listed, not parsed, so "01" stays unknown; building 22 strings per row was slow.
+        value @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12" | "13"
+        | "14" | "15" | "16" | "17" | "18" | "19" | "20" | "21" | "22" | "X" | "Y" | "MT") => value,
         _ => return None,
     };
     Some(normalized.to_string())
@@ -521,6 +596,10 @@ fn field<'a>(fields: &'a [&'a str], index: usize) -> &'a str {
 /// main block of rows and a second block that repeats the column header. Letters, spaces and hyphens only: any
 /// digit or other punctuation means it could be a damaged data row, which must still be reported as malformed.
 fn is_section_label(fields: &[&str], delimiter: u8) -> bool {
+    // Every data row has a digit and no heading does, so rows leave here without allocating.
+    if fields.iter().any(|field| field.bytes().any(|byte| byte.is_ascii_digit())) {
+        return false;
+    }
     let non_empty: Vec<&str> = fields.iter().map(|field| field.trim()).filter(|field| !field.is_empty()).collect();
     if non_empty.is_empty() || (delimiter != WHITESPACE_DELIMITER && non_empty.len() != 1) {
         return false;
@@ -616,8 +695,9 @@ fn build_record(
 /// included in diagnostics or error messages.
 fn parse_reader_with_metadata<R: BufRead>(mut reader: R, detected: &DetectedFile) -> Result<ParsedGenome, String> {
     skip_utf8_bom(&mut reader)?;
-    let mut records = Vec::with_capacity(700_000);
-    let mut seen: HashMap<String, SnpRecord> = HashMap::new();
+    let mut records: Vec<SnpRecord> = Vec::with_capacity(700_000);
+    // Marker id to its index in `records`, so duplicates are compared without a second copy of every row.
+    let mut seen: HashMap<String, usize> = HashMap::new();
     let mut total_rows = 0usize;
     let mut malformed_rows = 0usize;
     let mut duplicate_rows = 0usize;
@@ -630,6 +710,10 @@ fn parse_reader_with_metadata<R: BufRead>(mut reader: R, detected: &DetectedFile
             return Ok(());
         }
         let is_header = || {
+            // Every header names a position column; only then is the whole row worth normalising.
+            if !fields.iter().any(|field| header_field_is(field, "position") || header_field_is(field, "pos")) {
+                return false;
+            }
             let normalized: Vec<String> = fields.iter().map(|field| normalize_header_field(field)).collect();
             looks_like_ancestry_header(&normalized) || looks_like_23andme_header(&normalized)
         };
@@ -661,14 +745,14 @@ fn parse_reader_with_metadata<R: BufRead>(mut reader: R, detected: &DetectedFile
             }
         };
         let key = record.rsid.to_ascii_lowercase();
-        if let Some(previous) = seen.get(&key) {
+        if let Some(&previous) = seen.get(&key) {
             duplicate_rows += 1;
-            if previous != &record {
+            if records[previous] != record {
                 return Err(format!("Conflicting duplicate marker rows detected for {key}; import was not written."));
             }
             return Ok(());
         }
-        seen.insert(key, record.clone());
+        seen.insert(key, records.len());
         records.push(record);
         Ok(())
     };
@@ -857,6 +941,47 @@ mod tests {
     use std::io::{Cursor, Write};
     use zip::ZipWriter;
     use zip::write::SimpleFileOptions;
+
+    #[test]
+    fn the_checked_parse_is_handed_over_once_and_only_for_the_same_content() {
+        let path = std::env::temp_dir().join(format!("genomics_caddy_checked_import_{}.txt", std::process::id()));
+        std::fs::write(&path, b"synthetic").expect("write fixture");
+        let identity = |sha: &str| SourceIdentity::of(&path, sha.to_string()).expect("read fixture");
+        let parsed = || parse_text(b"rs123\t1\t101\tA\tG\n").expect("parse fixture");
+        let cache = CheckedImport::new();
+
+        cache.store(identity("first"), parsed());
+        assert_eq!(cache.take(&identity("first")).map(|p| p.records.len()), Some(1));
+        assert!(cache.take(&identity("first")).is_none(), "a parse is used once");
+
+        cache.store(identity("first"), parsed());
+        assert!(cache.take(&identity("changed")).is_none());
+        assert!(cache.take(&identity("first")).is_none(), "a mismatch drops the old parse");
+
+        cache.store(identity("first"), parsed());
+        cache.clear();
+        assert!(cache.take(&identity("first")).is_none());
+
+        cache.store(identity("first"), parsed());
+        std::fs::write(&path, b"synthetic, but longer").expect("rewrite fixture");
+        assert!(cache.take(&identity("first")).is_none(), "a rewritten file is parsed again");
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn the_row_shortcuts_agree_with_the_full_header_and_chromosome_rules() {
+        for value in ["position", "# Position ", "\"POS\"", "po_s", "pos", "101", "rs1", "positions", ""] {
+            for word in ["position", "pos"] {
+                assert_eq!(header_field_is(value, word), normalize_header_field(value) == word, "{value:?} {word}");
+            }
+        }
+        for number in 1..=22 {
+            assert_eq!(normalize_chromosome(&format!("chr{number}")), Some(number.to_string()));
+        }
+        for unknown in ["0", "01", "27", "+1", ""] {
+            assert_eq!(normalize_chromosome(unknown), None, "{unknown:?}");
+        }
+    }
 
     #[test]
     fn detects_ancestry_header_before_five_column_fallback() {

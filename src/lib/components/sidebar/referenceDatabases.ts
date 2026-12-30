@@ -160,6 +160,8 @@ export interface AssetLive {
   finished?: boolean;
   /** Backend phase for this file, e.g. `check`, `download`, `import`, `prepare`. */
   phase?: string | null;
+  /** The backend's own words for `phase`; used for "Queued behind …". */
+  phaseMessage?: string | null;
   /** Stage from the shared inventory (`offline:asset_state`); wins over the older fields when present. */
   stage?: AssetStage | null;
   /** The download stopped because the user cancelled; the partial file is kept. */
@@ -195,7 +197,7 @@ export interface RowProgress {
 
 export interface RowAction {
   /** `stop` stops an import; `cancel` stops downloads (partial files are kept). */
-  id: 'download' | 'update' | 'retry' | 'index' | 'delete' | 'stop' | 'cancel';
+  id: 'download' | 'update' | 'retry' | 'redownload' | 'index' | 'delete' | 'stop' | 'cancel';
   label: string;
   emphasis: 'primary' | 'secondary' | 'subtle';
   enabled: boolean;
@@ -222,6 +224,8 @@ export interface DatabaseRowView {
   fileCount: number;
   /** Files with nothing on disk, or on disk but not indexed. */
   assetsToFetch: string[];
+  /** Downloaded files that failed to index: "Download again" replaces them without removing the database. */
+  assetsToRedownload: string[];
   /** Files with a newer remote version. */
   assetsToUpdate: string[];
   hasLocalData: boolean;
@@ -341,6 +345,8 @@ export function explainSyncError(raw: unknown, kind?: TransferErrorKind | string
   const text = detail.toLowerCase();
   const keeps = KEEPS_WORKING;
   // The backend names the kind of failure: use it before guessing from the words.
+  // An index build that failed already says why; a generic "try again" would hide it.
+  if (/^could not build the /.test(text)) return { message: detail, detail: '' };
   if (isTransferErrorKind(kind)) return { message: failureMessage(kind), detail };
   if (/no space|disk full|enospc|not enough space|out of space/.test(text)) {
     return { message: `There is not enough free disk space. Free some space, then try again. ${keeps}`, detail };
@@ -379,6 +385,7 @@ function assetPhase(asset: OfflineAssetStatus | undefined, live: AssetLive | und
     default: break;
   }
   if (live?.syncing) {
+    if (live.phase === 'queued' && !live.download && !live.indexing) return 'queued';
     if (live.indexing || live.phase === 'import') return 'indexing';
     if (live.download) return 'downloading';
     return 'waiting';
@@ -412,6 +419,10 @@ function progressFor(def: ReferenceDatabaseDef, state: DatabaseState, live: Read
     return { stage: 'removing', fileLabel: null, percent: null, primary: 'Removing files…', secondary: 'Your DNA profiles and reports are not touched.', extra: '' };
   }
   if (state === 'queued') {
+    const behind = def.assets.map((id) => live[id]).find((entry) => entry?.syncing && entry.phase === 'queued');
+    if (behind?.phaseMessage) {
+      return { stage: 'queued', fileLabel: null, percent: null, primary: behind.phaseMessage, secondary: 'It starts when that finishes.', extra: '' };
+    }
     const downloaded = def.assets.some((id) => live[id]?.stage === 'downloaded');
     return downloaded
       ? { stage: 'queued', fileLabel: null, percent: null, primary: 'Downloaded. Waiting to be indexed', secondary: 'Indexing starts when the one before it finishes.', extra: '' }
@@ -537,9 +548,20 @@ function factsFor(input: FactsInput): DatabaseFact[] {
   return facts;
 }
 
+export const PENDING_IMPORT_NOTE = 'A newer file is downloaded but not indexed yet. Your current database keeps working.';
+
 export function rowActionsFor(
   state: DatabaseState,
-  ctx: { hasLocalData: boolean; hasError: boolean; lock: ActionLock | null; deleteLock: ActionLock | null },
+  ctx: {
+    hasLocalData: boolean;
+    hasError: boolean;
+    lock: ActionLock | null;
+    deleteLock: ActionLock | null;
+    /** A downloaded file failed to index, so fetching it again is worth offering. */
+    canRedownload?: boolean;
+    /** A newer downloaded file is waiting to be indexed beside the working database. */
+    pendingImport?: boolean;
+  },
 ): RowAction[] {
   const lockReason = ctx.lock ? LOCK_REASON[ctx.lock] : null;
   const deleteReason = ctx.deleteLock ? LOCK_REASON[ctx.deleteLock] : null;
@@ -553,16 +575,18 @@ export function rowActionsFor(
   };
   const remove: RowAction = { id: 'delete', label: 'Delete', emphasis: 'subtle', enabled: ctx.deleteLock === null, disabledReason: deleteReason };
   const withDelete = (list: RowAction[]) => (ctx.hasLocalData ? [...list, remove] : list);
+  const again = ctx.canRedownload ? [main('redownload', 'Download again', 'secondary')] : [];
+  const indexNew = ctx.pendingImport ? [main('index', 'Index new file', 'secondary')] : [];
   switch (state) {
     case 'downloading':
     case 'retrying':
     case 'queued': return [cancelAction];
     case 'not_downloaded': return [main('download', 'Download', 'primary')];
-    case 'partial': return withDelete([main('download', ctx.hasError ? 'Try again' : 'Finish download', 'primary')]);
-    case 'update_available': return withDelete([main('update', 'Update', 'primary')]);
+    case 'partial': return withDelete([main('download', ctx.hasError ? 'Try again' : 'Finish download', 'primary'), ...again]);
+    case 'update_available': return withDelete([main('update', 'Update', 'primary'), ...indexNew]);
     case 'needs_attention':
-      return withDelete([ctx.hasError ? main('retry', 'Try again', 'primary') : main('index', 'Index now', 'primary')]);
-    case 'ready': return withDelete([]);
+      return withDelete([ctx.hasError ? main('retry', 'Try again', 'primary') : main('index', 'Index now', 'primary'), ...again]);
+    case 'ready': return withDelete(indexNew);
     case 'indexing': return [{ id: 'stop', label: 'Stop', emphasis: 'secondary', enabled: true, disabledReason: null }];
     default: return [];
   }
@@ -577,8 +601,13 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
   const present = list.filter(isPresent);
   const assetsToFetch = def.assets.filter((id) => {
     const asset = assets[id];
-    return Boolean(asset) && (!isPresent(asset) || needsIndex(asset!));
+    return Boolean(asset) && (!isPresent(asset) || needsIndex(asset!) || asset!.import_pending === true);
   });
+  const assetsToRedownload = def.assets.filter((id) => {
+    const asset = assets[id];
+    return Boolean(live[id]?.error && asset?.local_present && (needsIndex(asset) || asset.import_pending));
+  });
+  const pendingImport = list.some((asset) => asset?.import_pending === true);
   const assetsToUpdate = def.assets.filter((id) => {
     const asset = assets[id];
     return input.statusFresh && Boolean(asset?.local_present && asset.update_available);
@@ -605,23 +634,33 @@ export function deriveDatabaseRow(input: DeriveInput): DatabaseRowView {
     tone: chip.tone,
     fileCount: def.assets.length,
     assetsToFetch,
+    assetsToRedownload,
     assetsToUpdate,
     hasLocalData,
     facts: list.every((a) => !a)
       ? []
       : factsFor({ state, present, missing, updating: assetsToUpdate.map((id) => assets[id]!), first, rows, justInstalled, options: input }),
     sourceUrl: first?.source_url?.trim().replace(/[?#].*$/, '') || null,
-    note: stateExplanation(state, {
-      hasError: error !== null,
-      missingCount: missingAssets.length,
-      cancelled,
-      downloadSize: downloadSizeFor(missing),
-      stoppedText: STOPPED_TEXT,
-    }),
+    note: pendingImport && (state === 'ready' || state === 'update_available')
+      ? PENDING_IMPORT_NOTE
+      : stateExplanation(state, {
+          hasError: error !== null,
+          missingCount: missingAssets.length,
+          cancelled,
+          downloadSize: downloadSizeFor(missing),
+          stoppedText: STOPPED_TEXT,
+        }),
     checkingNote: input.remoteChecking && !isBusyState(state) && state !== 'checking' ? 'Checking for updates…' : '',
     progress: progressFor(def, state, live, assets),
     error,
-    actions: rowActionsFor(state, { hasLocalData, hasError: error !== null, lock: input.lock, deleteLock: input.deleteLock }),
+    actions: rowActionsFor(state, {
+      hasLocalData,
+      hasError: error !== null,
+      lock: input.lock,
+      deleteLock: input.deleteLock,
+      canRedownload: assetsToRedownload.length > 0,
+      pendingImport,
+    }),
   };
 }
 

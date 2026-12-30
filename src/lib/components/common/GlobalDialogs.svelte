@@ -31,10 +31,19 @@
     event.stopPropagation();
   }
 
-  function focusDialogOnOpen(node: HTMLElement) {
+  // A modal <dialog> joins the top layer above any other open one (Settings); a plain overlay
+  // would sit behind it, inert.
+  function openOnTop(node: HTMLDialogElement) {
     const returnFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    node.focus();
+    node.showModal();
+    node.querySelector<HTMLElement>('.dialog-content')?.focus();
+    const keepOpen = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') event.preventDefault();
+    };
+    document.addEventListener('keydown', keepOpen, true);
     return () => {
+      document.removeEventListener('keydown', keepOpen, true);
+      node.close();
       if (returnFocusEl?.isConnected) returnFocusEl.focus();
     };
   }
@@ -47,10 +56,10 @@
 </script>
 
 {#if dialogStore.state.show}
+  <dialog class="dialog-layer" {@attach openOnTop} oncancel={(event) => event.preventDefault()}>
   <div class="modal-backdrop dialog-backdrop" onclick={() => dismissDialog(dialogStore.state.type !== 'alert')} role="presentation">
     <div
       class="modal-content dialog-content"
-      {@attach focusDialogOnOpen}
       onclick={(e) => e.stopPropagation()}
       onkeydown={handleDialogKeydown}
       role="alertdialog"
@@ -95,4 +104,5 @@
       </div>
     </div>
   </div>
+  </dialog>
 {/if}

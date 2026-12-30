@@ -16,6 +16,7 @@
 import type { MarkerPackUpdateCheck } from '../api/tauri';
 import type { OfflineAssetStatus, OfflineUpdateCheck } from '../types/research';
 import { isCompleteOfflineStatus, listOfflineUpdates } from './offlineUpdates';
+import { launchCheckDecision } from './referenceAutoMaintain';
 import type { ClassifiedUpdateError } from './updateErrors';
 import type { UpdateUiState } from './updater';
 
@@ -260,6 +261,10 @@ function databasesRow(input: NonNullable<DataStatusInput['databases']>): DataSta
         : `${couldNotReach} Your downloaded databases keep working; check again when you are online.`.trim(),
       action: input.autoMaintain ? null : 'retry',
     };
+  }
+  // Only the local files were read, and no publisher was asked within the last day: never claim "Up to date".
+  if (checked === 0 && !timedOut && launchCheckDecision('launch', status.tiers.flatMap((tier) => tier.assets), Date.now()).run) {
+    return { ...base, tone: 'neutral', headline: 'Not checked yet', detail: 'Press Check now to look for newer versions.', action: null };
   }
   return { ...base, tone: 'ok', headline: 'Up to date', detail: '', action: null };
 }

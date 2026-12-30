@@ -44,6 +44,7 @@ pub async fn delete_offline_database(
     app: AppHandle,
     database_id: String,
 ) -> Result<OfflineMaintenanceResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let _guard = super::sync::resource_operation_mutex().lock().await;
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
@@ -58,6 +59,7 @@ pub async fn delete_offline_database(
 pub async fn purge_offline_downloads(
     app: AppHandle,
 ) -> Result<OfflineMaintenanceResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let _guard = super::sync::resource_operation_mutex().lock().await;
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);

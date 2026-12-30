@@ -7,9 +7,12 @@ How: the app's paper rules live in `@media print` blocks that hide the sidebar a
 are switched off, and window-size rules are pinned, for this one print and restored afterwards. A small added style removes the fixed heights.
 Inputs: a KeyboardEvent, or a direct call. Outputs: the system print dialog; the person picks "Save as PDF".
 Privacy: nothing is written or sent by the app. The page can show DNA letters, so the file is as private as the report.
+The screen layout comes back when the person uses the app again (utils/printDialog.ts).
 Notes: one tall page when the print engine honours the @page size (Chromium/WebView2). WebKit engines may split it into
 normal pages instead.
 */
+
+import { printThenRestoreOnReturn } from './printDialog';
 
 const STYLE_ID = 'page-pdf-export-style';
 /** Chromium refuses pages taller than 200 inches (19,200 CSS px); longer screens continue on a second page. */
@@ -98,24 +101,21 @@ export function prepareScreenPrint(doc: Document = document): () => void {
   return restoreActive;
 }
 
-export function exportScreenAsPdf(): void {
+export async function exportScreenAsPdf(onError: (message: string) => void): Promise<void> {
   if (restoreActive) return;
-  const restore = prepareScreenPrint();
-  window.addEventListener('afterprint', restore, { once: true });
   try {
-    window.print();
+    await printThenRestoreOnReturn(prepareScreenPrint());
   } catch (error) {
-    restore();
-    console.warn('Page PDF export failed:', error);
+    onError('Page PDF failed: ' + String(error));
   }
 }
 
 /** Install the hidden shortcut. Returns the uninstall function. */
-export function installPagePdfShortcut(): () => void {
+export function installPagePdfShortcut(onError: (message: string) => void): () => void {
   const onKeydown = (event: KeyboardEvent) => {
     if (!isPagePdfShortcut(event)) return;
     event.preventDefault();
-    exportScreenAsPdf();
+    void exportScreenAsPdf(onError);
   };
   window.addEventListener('keydown', onKeydown);
   return () => window.removeEventListener('keydown', onKeydown);

@@ -274,12 +274,21 @@ SQLite sidecars, and curated marker-pack source data.
   `portable_update::tests::debug_builds_use_the_installer_channel` by design.
 - macOS keeps the library in `~/Library/Application Support/Genomics Caddy/Data`, never inside or beside
   the `.app` (`library.rs`): a downloaded app runs from a read-only App Translocation copy, and updates
-  replace the bundle. A library already beside the app (0.2.17 and earlier) keeps being used. The DMG
-  holds only the app and an `/Applications` link. "Move" must never copy over another library.
+  replace the bundle. The DMG holds only the app and an `/Applications` link. Only profiles make a
+  library occupied (empty folders and downloads do not). "Move" needs an empty folder and copies through a
+  staging folder; "Use" needs a library or an empty folder. Never reset the pointer before an adoption
+  succeeds. Erase outside the default folders removes only `library_items`, so add new data there.
+- Anything that writes into the library holds `busy::JobGuard` while it runs; Move, Use, Erase and
+  adoption take `busy::LibraryChange`, which is refused while a guard is held.
 - macOS signing: `scripts/prepare_apple_signing.sh` signs with the Glass Providence LLC Developer ID when
   all five `APPLE_*` secrets exist, builds unsigned when none do, and fails on a partial set. The macOS
   bundle ID lives in `tauri.macos.conf.json`; Linux and Windows keep `com.dna.explorer` (launchers,
-  uninstall cleanup and webview storage depend on it). Never commit a certificate or key.
+  uninstall cleanup and webview storage depend on it). Change the macOS ID only with a
+  `webview_storage.rs` migration: medications and the diary live in webview storage. Never commit a
+  certificate or key.
+- Windows uninstall (`windows/hooks.nsh`): delete a library only when "Delete app data" is ticked and not
+  updating; read `uninstall-library.txt` as UTF-16LE; erase a chosen folder through `--erase-library`,
+  never `RMDir /r`. A newer installer can run the previous version's uninstaller.
 - A new database or folder at the top of the data folder must be added to `LIBRARY_DATABASES`,
   `LIBRARY_FILES` or `LIBRARY_DIRS` in `library.rs`, or "Move library" leaves it behind.
 - macOS genome data must not sit where iCloud can sync it: libraries beside the app are moved into
@@ -431,7 +440,10 @@ SQLite sidecars, and curated marker-pack source data.
   acts only in `auto` (downloads missing primaries and updates outdated assets with
   backoff, skips anything the person deleted and anything handled in the last 12 h);
   `notify` and `manual` never download. `gc.referenceData.checkTiming` (`launch` default,
-  `manual`) controls remote checks: `launch` means at most one check per 24 h, skipped
+  `manual`) controls remote checks in `notify` and `auto` modes; manual mode never checks databases or
+  marker packs by itself. Only Update, "Download again" and auto mode may replace an installed file. A
+  download keeps the installed record, and `import_pending` marks a newer file awaiting import. Stop
+  applies to running and queued runs; `launch` means at most one check per 24 h, skipped
   when every installed asset's `last_checked_at` is newer (`launchCheckDecision`, read
   from the local inventory first); `manual` schedules no check at all, only the Check
   button. A one-time dismissible notice tells people with no stored choice that the
@@ -911,6 +923,13 @@ or the tabs and exports would show different summaries (`ReportSummaryWiring.tes
   gives 1-(1-p)^2 carriers under Hardy-Weinberg (0.68 gives about 0.90, not 0.68), and entering a common allele
   as `risk` labels most people, so common-allele rows with small effects are `trait`.
 
+## Release verification
+
+`release.yml` checks the tag against the version, then `verify-release.yml` verifies every updater signature
+and launches, upgrades and uninstalls the packages. Publish a draft only when that run is green. It depends on
+the startup log line and data layout checked by `scripts/release_smoke.mjs`; change them together. Both dbSNP
+imports build in staging and replace `dbsnp.db` only on success.
+
 ## Required verification
 
 Before broad exploration, inspect Git status, this file, `README.md`, and
@@ -959,7 +978,10 @@ the research evidence registry.
 Personal, clinician, and AI exports are generated deterministically by the tool
 (`reportAudienceExport.ts`, `reportBundleExport.ts`); they are not model output,
 so enforce the relevance contract with tests (`exportInvariants.test.ts`), not a
-runtime checker. The only clinician export is the printable sheet
+runtime checker.
+All printing goes through `utils/printDialog.ts`: `window.print()` is a promise on macOS (it needs
+`core:webview:allow-print`), so await it and never restore on `afterprint`. The clinician sheet words VCF
+sources as sequencing. The only clinician export is the printable sheet
 (`ClinicianPrintSheet.svelte`, mounted into its own `body` host by `clinicianPrint.ts` and kept
 until the user is back in the app, because WebView2 returns from `print()` early). It renders
 `clinicianSummary.ts` (review first, PGx coverage, follow-up for discussion, only

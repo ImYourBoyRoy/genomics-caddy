@@ -125,7 +125,10 @@ describe('ReportView Help Guide surface', () => {
 describe('ReportView print preparation', () => {
   it('expands filtered sections for printing and restores the user collapse state', () => {
     expect(source).toContain('async function printReport()');
-    expect(source).toContain('window.addEventListener(\'afterprint\', restore, { once: true });');
+    expect(source).toContain('await printThenRestoreOnReturn(restore);');
+    expect(source).not.toContain("addEventListener('afterprint'");
+    expect(source).toContain("await dialogStore.alert('Report PDF failed: ' + String(e));");
+    expect(source).toContain('onafterprint={handleAfterPrint}');
     expect(source).toContain('Object.fromEntries(filteredSections.map((section) => [section.name, false]))');
     expect(source).toContain('collapsedSections = previousCollapsedSections;');
     expect(source).toContain('onPrintReport={printReport}');

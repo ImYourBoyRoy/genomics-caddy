@@ -11,7 +11,7 @@
   profiles, genotypes, reports or exports. Cleanup is never silent and never runs on its own.
   Styling lives in styles/components/reference-storage-panel.css (static sheet for WebKitGTK).
   */
-  import { deleteOfflineDatabase, removeOfflineDownload } from '../../api/tauri';
+  import { deleteOfflineDatabase, purgeOfflineDownloads, removeOfflineDownload } from '../../api/tauri';
   import {
     cleanupConfirmMessage,
     cleanupDoneMessage,
@@ -48,6 +48,20 @@
     { id: 'clingen', label: 'ClinGen gene validity', assets: ['clingen_gene_validity'] },
     { id: 'mane', label: 'MANE Select transcripts', assets: ['mane_select_summary'] },
     { id: 'dbsnp', label: 'dbSNP rsID map', assets: ['dbsnp_merged_json', 'dbsnp_withdrawn_json'] },
+  ] as const;
+
+  // Downloads that are not one of the databases above.
+  const EXTRA_FILES = [
+    {
+      id: 'liftover_chain',
+      label: 'Genome coordinate map',
+      confirm: 'Delete the downloaded genome coordinate map? DNA files on an older assembly cannot be converted until you download it again. Your DNA profiles are not affected.',
+    },
+    {
+      id: 'gnomad_index_manifest',
+      label: 'gnomAD index downloads',
+      confirm: 'Clear downloaded gnomAD tabix index files, release metadata, and cached frequency lookups? This does not delete local VCF files, DNA profiles, or genotype databases.',
+    },
   ] as const;
 
   let working = $state<string | null>(null);
@@ -93,6 +107,56 @@
       return { ...database, what, rowCount, fileBytes, footprint, hasFile: fileBytes > 0, hasData: rowCount > 0 };
     }),
   );
+
+  const extraRows = $derived(
+    EXTRA_FILES.map((file) => {
+      const asset = byId.get(file.id);
+      return { ...file, fileBytes: asset?.local_present ? asset.local_bytes : 0 };
+    }),
+  );
+
+  function confirmDeleteExtra(row: (typeof extraRows)[number]) {
+    dialogStore.confirm(
+      row.confirm,
+      async () => {
+        working = row.id;
+        notice = null;
+        try {
+          const result = await removeOfflineDownload(row.id);
+          notice = { ok: true, text: `Freed ${formatBytes(result.bytes_freed)} from the ${row.label}.` };
+          await onChanged([row.id]);
+        } catch (error) {
+          notice = { ok: false, text: `Could not delete the ${row.label}: ${String(error)}` };
+        } finally {
+          working = null;
+        }
+      },
+      `Delete ${row.label}`,
+    );
+  }
+
+  function confirmPurge() {
+    dialogStore.confirm(
+      'Remove all app-managed reference downloads and catalog databases, including the coordinate map and gnomAD index downloads? This keeps DNA profiles, genotype databases, reports, exports, local VCF files, and app settings. Files outside known app-managed locations are left alone.',
+      async () => {
+        working = 'purge';
+        notice = null;
+        try {
+          const result = await purgeOfflineDownloads();
+          notice = { ok: true, text: `Removed ${result.files_removed} reference file(s) and ${result.databases_removed} database(s); freed ${formatBytes(result.bytes_freed)}.` };
+          await onChanged([
+            ...DATABASES.flatMap((database): string[] => [...database.assets]),
+            ...EXTRA_FILES.map((file) => file.id),
+          ]);
+        } catch (error) {
+          notice = { ok: false, text: `Could not finish removing reference data; some items may already be gone. ${String(error)}` };
+        } finally {
+          working = null;
+        }
+      },
+      'Purge reference downloads',
+    );
+  }
 
   function confirmCleanup() {
     dialogStore.confirm(
@@ -211,7 +275,31 @@
         </div>
       </li>
     {/each}
+    {#each extraRows as row (row.id)}
+      <li class="ref-storage-row">
+        <div class="ref-storage-copy">
+          <strong>{row.label}</strong>
+          <span>{#if row.fileBytes > 0}file {formatBytes(row.fileBytes)}{:else}No downloaded file{/if}</span>
+        </div>
+        <div class="ref-storage-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-xs"
+            disabled={busy || working !== null || (row.id === 'liftover_chain' && row.fileBytes === 0)}
+            onclick={() => confirmDeleteExtra(row)}
+          >
+            Delete file
+          </button>
+        </div>
+      </li>
+    {/each}
   </ul>
+  <div class="ref-storage-partials">
+    <span>Start over: remove every reference download and database this app manages. DNA profiles stay.</span>
+    <button type="button" class="btn btn-danger btn-xs" disabled={busy || working !== null} onclick={confirmPurge}>
+      {working === 'purge' ? 'Removing…' : 'Purge all downloads'}
+    </button>
+  </div>
   {#if notice}
     <p class="ref-storage-notice" class:ref-storage-error={!notice.ok} role="status">{notice.text}</p>
   {/if}

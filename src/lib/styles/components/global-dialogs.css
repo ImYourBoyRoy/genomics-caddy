@@ -2,6 +2,17 @@
  * Global alert / confirm / choice overlay.
  */
 
+/* Only there for the top layer; the backdrop inside it does the drawing. */
+.dialog-layer {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+}
+
 .modal-backdrop {
   position: fixed;
   top: 0;

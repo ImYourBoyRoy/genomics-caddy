@@ -16,9 +16,22 @@ describe('clinician print sheet', () => {
   });
 
   it('renders the shared summary wording instead of its own copy', () => {
-    expect(source).toContain('CLINICIAN_PGX_LIMIT');
+    expect(source).toContain('clinicianPgxLimit(summary)');
+    expect(source).toContain('clinicianClinvarNote(summary)');
     expect(source).toContain('clinicianTestsFootnote');
     expect(source).toContain('clinician_handoff_boundary');
+  });
+
+  it('prints the lab request for each type of call and the counselor questions', () => {
+    expect(source).toContain('counselorLabRequests(summary.counselor)');
+    expect(source).toContain('{request.labRequest}');
+    expect(source).toContain('{#each summary.counselor.questions as question, index (index)}');
+  });
+
+  it('keeps the clinical-lab note outside the ClinVar table block, so changes alone still show it', () => {
+    const note = source.indexOf('{COUNSELOR_LAB_NOTE}');
+    expect(note).toBeGreaterThan(source.indexOf('{#if needsLabHandoff(summary.counselor)}'));
+    expect(source.indexOf('{COUNSELOR_LAB_NOTE}', note + 1)).toBe(-1);
   });
 
   it('keeps table rows together and repeats header rows across pages', () => {
@@ -53,7 +66,7 @@ describe('clinician print lifetime', () => {
 
   it('keeps the sheet until the person is back, never on afterprint, and reports a failure', () => {
     expect(helper).not.toMatch(/EventListener\('afterprint'/);
-    expect(helper).toContain("const RETURN_EVENTS = ['pointerdown', 'keydown'] as const;");
+    expect(helper).toContain('await printThenRestoreOnReturn(release);');
     expect(view).toContain("await dialogStore.alert('Clinician PDF failed: ' + String(e));");
   });
 });

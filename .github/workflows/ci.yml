@@ -62,6 +62,11 @@ jobs:
         # /MANIFESTINPUT duplicates RT_MANIFEST when the library test links.
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib offline::download::tests
 
+      - name: Run portable update helper tests (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: cargo test --manifest-path src-tauri/Cargo.toml --lib portable_update
+
   validate:
     name: Validate
     runs-on: ubuntu-latest

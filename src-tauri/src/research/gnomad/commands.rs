@@ -75,6 +75,7 @@ pub async fn get_gnomad_readiness_cmd(app: AppHandle) -> Result<GnomadReadinessS
 
 #[tauri::command]
 pub async fn download_gnomad_indexes_cmd(app: AppHandle) -> Result<GnomadIndexSyncResult, String> {
+    let _job = crate::busy::JobGuard::start()?;
     let data_dir = get_data_dir(&app);
     let cfg = load_effective_gnomad_config(&get_db_path(&app), &data_dir).await?;
     Ok(download_missing_gnomad_indexes(&cfg, &data_dir).await)

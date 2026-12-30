@@ -122,6 +122,36 @@ const CONTEXT_LONG = [
   { label: 'Family history noted', value: 'Father: myocardial infarction at 52; maternal aunt: breast cancer at 46; maternal grandmother: colon cancer at 61' },
 ];
 
+const QUESTIONS = [
+  'Does this finding fit my symptoms or my family history?',
+  'Which clinical test confirms it, and who orders it?',
+  'Should relatives be offered testing if it is confirmed (cascade testing)?',
+  'What does this mean for screening, surveillance or treatment, if it is confirmed?',
+  'If the lab reports uncertain significance or a different result, what happens next?',
+];
+
+// The three call types have the longest lab requests; rows rotate through them so the worst case prints all of them.
+const LAB_REQUESTS = [
+  ['Sequencing file (exome or genome VCF) call', 'Targeted confirmation of this exact variant, or sequencing of the whole gene with deletion/duplication analysis, in a clinical laboratory'],
+  ['Deletion or duplication read from a sequencing file', 'Deletion/duplication analysis (chromosomal microarray, MLPA or a clinical panel with copy-number calling) to confirm the exact breakpoints'],
+  ['Consumer DNA array genotype', 'Targeted confirmation of this exact variant (for example single-site Sanger sequencing or a clinical gene panel) in a clinical laboratory'],
+];
+
+function counselor(count, overflow = 0, changes = 0) {
+  return {
+    confirmations: Array.from({ length: count }, (_, i) => ({
+      gene: ['BRCA2', 'MYH7', 'MSH6', 'HFE', 'KCNQ1'][i % 5],
+      marker: `rs${28897000 + i * 1117}`,
+      callSource: LAB_REQUESTS[i % 3][0],
+      labRequest: LAB_REQUESTS[i % 3][1],
+    })),
+    confirmationsOverflow: overflow,
+    changesHeadline: changes ? `Since 2026-01-05, ClinVar's update changed your findings: ${changes} reclassified.` : '',
+    changeLines: Array.from({ length: changes }, () => 'BRCA2 · Hereditary breast and ovarian cancer syndrome: Uncertain significance → Likely pathogenic (more concerning)'),
+    questions: QUESTIONS,
+  };
+}
+
 function summary(kind) {
   const base = {
     profileName: 'Synthetic Profile',
@@ -131,11 +161,12 @@ function summary(kind) {
     readingGuide: READING_GUIDE,
     counts: { evaluated: 612, priority: 3, notEvaluated: 310, notOnArray: 180, pgxIncomplete: 4, clinvar: 1 },
     priority: [], priorityOverflow: 0, clinvar: [], clinvarOverflow: 0, tests: [], testsOverflow: 0, pgx: [], context: [],
-    counselor: { confirmations: [], confirmationsOverflow: 0, changesHeadline: '', changeLines: [], questions: [] },
+    callType: 'array',
+    counselor: counselor(0),
   };
   if (kind === 'empty') return { ...base, counts: { ...base.counts, priority: 0, pgxIncomplete: 0, clinvar: 0 } };
   if (kind === 'typical') {
-    return { ...base, priority: priorityRows(3), clinvar: clinvarRows(1), tests: testRows(4), pgx: pgxRows(4), context: CONTEXT_LONG.slice(0, 2) };
+    return { ...base, priority: priorityRows(3), clinvar: clinvarRows(1), counselor: counselor(1), tests: testRows(4), pgx: pgxRows(4), context: CONTEXT_LONG.slice(0, 2) };
   }
   if (kind === 'heavy') {
     return {
@@ -143,6 +174,7 @@ function summary(kind) {
       counts: { ...base.counts, priority: 14, pgxIncomplete: 6, clinvar: 6 },
       priority: priorityRows(6), priorityOverflow: 8,
       clinvar: clinvarRows(3), clinvarOverflow: 3,
+      counselor: counselor(6, 0, 2),
       tests: testRows(6), testsOverflow: 2,
       pgx: pgxRows(8), context: CONTEXT_LONG.slice(0, 3),
     };
@@ -152,6 +184,8 @@ function summary(kind) {
     counts: { ...base.counts, priority: 27, pgxIncomplete: 9, clinvar: 11 },
     priority: priorityRows(10), priorityOverflow: 17,
     clinvar: clinvarRows(5), clinvarOverflow: 6,
+    callType: 'sequencing',
+    counselor: counselor(12, 2, 7),
     tests: testRows(8), testsOverflow: 6,
     pgx: pgxRows(12), context: CONTEXT_LONG,
   };
@@ -189,7 +223,9 @@ try {
       const info = spawnSync('pdfinfo', [pdf], { encoding: 'utf8' }).stdout;
       const pages = Number(/Pages:\s+(\d+)/.exec(info)?.[1] ?? NaN);
       const text = spawnSync('pdftotext', ['-layout', pdf, '-'], { encoding: 'utf8' }).stdout || '';
-      results.push({ kind, paper, pages, pdf, text, hasFooter: /How to read this summary/.test(text), hasHeading: /Review first/.test(text) });
+      const flat = text.replace(/\s+/g, ' ');
+      const handoffMissing = kind !== 'empty' && !(/Ask the lab for/.test(flat) && /Questions to bring to the counselor/.test(flat));
+      results.push({ kind, paper, pages, pdf, text, handoffMissing, hasFooter: /How to read this summary/.test(text), hasHeading: /Review first/.test(text) });
       if (keepDir) spawnSync('pdftoppm', ['-png', '-r', '60', pdf, pdf.replace(/\.pdf$/, '')]);
     }
   }
@@ -204,6 +240,7 @@ for (const r of results) {
   if (!(r.pages >= 1 && r.pages <= MAX_PAGES[r.kind])) problems.push(`${r.pages} pages (limit ${MAX_PAGES[r.kind]})`);
   if (!r.hasFooter) problems.push('reading guide missing');
   if (!r.hasHeading) problems.push('Review first section missing');
+  if (r.handoffMissing) problems.push('lab request or counselor questions not printed');
   if (r.kind === 'worst') {
     // Capped tables must say what they left out instead of silently dropping it.
     const notes = [['flagged findings? (is|are) not shown', 'priority overflow'], ['ClinVar variants? (is|are) not shown', 'ClinVar overflow'], ['more follow-up items? (is|are) not shown', 'follow-up overflow']];

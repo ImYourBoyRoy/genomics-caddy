@@ -10,6 +10,7 @@
     checkChainStatus,
     downloadChain as apiDownloadChain,
     closeDuringImport,
+    discardGenomeCheck,
     getResearchJobStatus,
     getOllamaToken,
     logJsError,
@@ -36,6 +37,7 @@
   import type { ReferenceUpdateMode } from "#lib/utils/referenceAutoPrefs.js";
   import Sidebar from "#lib/components/sidebar/Sidebar.svelte";
   import EmptyState from "#lib/components/common/EmptyState.svelte";
+  import LibraryNotice from "#lib/components/common/LibraryNotice.svelte";
   import ProfileChooser from "#lib/components/samples/ProfileChooser.svelte";
   import { forgetRememberedProfileIf, rememberProfileId } from "#lib/utils/startupProfileChoice.js";
   import { trackStickyHeader } from "#lib/utils/stickyHeader.js";
@@ -593,7 +595,7 @@
 
   // Hidden design-review shortcut (Ctrl/Cmd+Shift+P); it also works in the browser preview.
   onMount(applyStoredTheme);
-  onMount(() => installPagePdfShortcut());
+  onMount(() => installPagePdfShortcut((message) => dialogStore.alert(message)));
 
   onMount(() => {
     runtimeAvailable = isTauri();
@@ -907,6 +909,7 @@
     importError = "";
     progressPercent = 0;
     progressStatus = "";
+    void discardGenomeCheck().catch((error) => console.error("Could not release the checked DNA file", error));
   }
 
   function continueToImportedReport() {
@@ -1128,6 +1131,7 @@
            keep the workspace out of the DOM until the overlay is gone; otherwise the helix
            freezes while the report paints behind it. -->
       {#if !isBootstrapping}
+      <LibraryNotice profileCount={samples.length} />
       {#if isImportPreparing || isImporting || importPhase === "awaiting-confirmation"}
         <ImportWorkspaceState
           phase={importPhase}
@@ -1438,6 +1442,7 @@
                 bind:ollamaUrl={aiOllamaUrl}
                 bind:ollamaToken={aiOllamaToken}
                 bind:job={researchJob}
+                onShowDatabases={() => selectTab("databases")}
               />
             {:else}
               <TabLoadingState label="Vector Research" failed={panelFailed("research")} onRetry={() => retryDeferredPanel("research")} />

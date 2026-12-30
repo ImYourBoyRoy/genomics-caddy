@@ -53,7 +53,7 @@ describe('copy', () => {
 
   it('gates every scheduled check on the timing preference and starts launch through the skip rule', () => {
     expect(sidebar).toContain('void startFirstReferenceStatusCheck();');
-    expect(sidebar).toContain("if (referenceCheckTiming === 'manual') return; // manual timing: nothing is ever scheduled");
+    expect(sidebar).toContain("if (autoCheckTiming() === 'manual') return; // manual mode or timing: nothing is ever scheduled");
     expect(sidebar).toContain('launchCheckDecision(');
     expect(sidebar).not.toMatch(/onMount\(async \(\) => \{[\s\S]{0,400}\n    void loadSettingsAndStatus\(\);\n    \/\/ Marker packs/);
   });

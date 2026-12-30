@@ -46,14 +46,18 @@ pub fn initialize_data_dir(app: &AppHandle) -> PathBuf {
     match crate::library::adopt_adjacent_mac_library(&inputs) {
         Ok(true) => inputs = crate::library::gather_inputs(Some(app)),
         Ok(false) => {}
-        // The library stays where it is and the app keeps using it.
-        Err(error) => eprintln!("[library] {error}"),
+        // The library stays where it is, the request is kept, and the window says why.
+        Err(error) => {
+            eprintln!("[library] {error}");
+            crate::library_notice::record_move_error(error);
+        }
     }
     let resolved = compute_data_dir(Some(app));
     crate::library::migrate_legacy_if_needed(&resolved.path, &inputs, Some(app));
     crate::library::finish_library_startup(&resolved.path, &inputs);
     let _ = RESOLVED_DATA_DIR.set(resolved.clone());
     ensure_data_layout(&resolved.path).ok();
+    crate::library_lock::hold(&resolved.path);
     resolved.path.clone()
 }
 

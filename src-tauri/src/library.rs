@@ -6,19 +6,26 @@ Responsibilities:
   per-user for a macOS .app, unless a library already sits beside it).
 - Honor GENOMICS_DATA_DIR and a per-user pointer file.
 - Copy or empty a user-chosen folder, open it, or erase known library files.
+- Bring an older macOS library into Application Support.
 How to run: covered by `pnpm run cargo:test`.
 Key inputs: exe location, APPIMAGE, username, optional pointer JSON.
 Key outputs: resolved Data path plus LibraryStatus for the sidebar.
 Operational notes: Changing the folder writes a pointer and requires relaunch.
-  Never delete a chosen parent folder wholesale — only known library leaves.
+  Never delete a chosen parent folder wholesale — only known library leaves. Folders the app
+  creates on every start never count as a library: only profiles and downloads do.
 */
 
+use crate::busy::LibraryChange;
 use crate::file_utils;
+use crate::library_lock;
 use crate::paths::{self, DataDirMode, ResolvedDataDir};
+use rusqlite::{Connection, OpenFlags};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_opener::OpenerExt;
 
@@ -38,6 +45,7 @@ const LIBRARY_DATABASES: &[&str] = &[
     "clinvar_submissions.db",
     "dbsnp.db",
     "dbsnp_staging.db",
+    "dbsnp_withdrawn_staging.db",
     "gwas.db",
     "pharmgkb.db",
     "clingen.db",
@@ -66,6 +74,33 @@ const LIBRARY_DIRS: &[&str] = &[
 
 /// Staging folder for a library on its way into Application Support.
 const ADOPT_STAGING_DIR: &str = "Data.moving";
+/// Library names that a person's own folder may also use; only the app's content in them is touched.
+const SHARED_NAME_DIRS: &[&str] = &["samples", "references", "raw_downloads", "exports"];
+/// The other library folders, named only by this app.
+const APP_NAME_DIRS: &[&str] = &["marker-packs", "gnomad_indexes", "tier2"];
+const RAW_DOWNLOAD_DIRS: &[&str] = &[
+    "clinvar", "pharmgkb", "clingen", "mane", "dbsnp", "gwas", "reference", "gnomad", "tier2",
+];
+/// Profile folders parked by an interrupted replacement or deletion (`db.rs`); they hold genotypes.
+const LEFTOVER_PREFIX: &str = ".genomics-caddy-sample-";
+/// Inside a Move destination while the copy is incomplete.
+const INCOMING_DIR: &str = ".genomics-caddy-incoming";
+/// Names the system, or this app's bookkeeping, puts in a folder without making it a used folder.
+const IGNORED_NAMES: &[&str] = &[
+    ".DS_Store",
+    ".localized",
+    "Thumbs.db",
+    "desktop.ini",
+    ".write_test",
+    ".Spotlight-V100",
+    ".fseventsd",
+    ".Trashes",
+    ".TemporaryItems",
+    "System Volume Information",
+    "$RECYCLE.BIN",
+    "lost+found",
+    INCOMING_DIR,
+];
 
 fn library_file_names() -> impl Iterator<Item = String> {
     LIBRARY_DATABASES
@@ -378,8 +413,12 @@ pub fn gather_inputs(app: Option<&AppHandle>) -> DataDirInputs {
     let adjacent_writable = dir_is_writable(&portable_root);
     let per_user_home = per_user_home();
     let mac_app_bundle = cfg!(target_os = "macos") && app_bundle_of(&exe_dir).is_some();
-    let adjacent_library = paths::data_dir_has_content(&portable_root.join("Data"));
-    let per_user_library = paths::data_dir_has_content(&per_user_home.join("Data"));
+    // Only the macOS rules read these, and looking opens the profile database.
+    let (adjacent_library, per_user_library) = if mac_app_bundle {
+        mac_libraries(&portable_root.join("Data"), &per_user_home.join("Data"))
+    } else {
+        (false, false)
+    };
     let mut inputs = DataDirInputs {
         env_override: std::env::var("GENOMICS_DATA_DIR").ok(),
         portable_root,
@@ -430,30 +469,35 @@ fn apply_pending_deletes(resolved: &Path, inputs: &DataDirInputs) {
         return;
     };
     let old_path = PathBuf::from(old);
-    if old_path == resolved {
+    if same_path(&old_path, resolved) {
         file.pending_delete.remove(&username);
         let _ = write_pointer(&pointer_path, &file);
         return;
     }
-    if erase_library_leaves(&old_path).is_ok() {
+    if library_lock::lock_held_elsewhere(&old_path) {
+        return;
+    }
+    if erase_library_leaves(&old_path, is_app_folder(&old_path, inputs)).is_ok() {
         file.pending_delete.remove(&username);
         let _ = write_pointer(&pointer_path, &file);
     }
 }
 
 pub fn migrate_legacy_if_needed(resolved: &Path, inputs: &DataDirInputs, app: Option<&AppHandle>) {
-    if paths::data_dir_has_content(resolved) {
+    // A profile database, even an emptied one, means this library has been used: never copy over it.
+    if resolved.join("user_genome.db").exists() || has_user_data(resolved) || has_downloads(resolved) {
         return;
     }
     for candidate in legacy_candidates(inputs, app) {
         if candidate == resolved {
             continue;
         }
-        if !paths::data_dir_has_content(&candidate) {
+        if !has_user_data(&candidate) && !has_downloads(&candidate) {
             continue;
         }
-        if copy_library(&candidate, resolved).is_ok() {
-            break;
+        match copy_library_staged(&candidate, resolved, true) {
+            Ok(()) => break,
+            Err(error) => eprintln!("[library] {error}"),
         }
     }
 }
@@ -482,29 +526,250 @@ fn path_is_inside(child: &Path, parent: &Path) -> bool {
     child.starts_with(parent)
 }
 
-fn library_looks_occupied(dir: &Path) -> bool {
-    paths::data_dir_has_content(dir)
+pub(crate) fn same_path(a: &Path, b: &Path) -> bool {
+    a == b || matches!((a.canonicalize(), b.canonicalize()), (Ok(a), Ok(b)) if a == b)
 }
 
-fn copy_library(src: &Path, dest: &Path) -> Result<(), String> {
-    if src == dest {
-        return Ok(());
+/// The app's own default `Data` folders. Anywhere else may also hold a person's own files.
+fn is_app_folder(dir: &Path, inputs: &DataDirInputs) -> bool {
+    [&inputs.per_user_home, &inputs.portable_root]
+        .iter()
+        .any(|root| same_path(dir, &root.join("Data")))
+}
+
+/// UTF-8 names in `dir`, sorted. Every name the app writes is ASCII.
+fn child_names(dir: &Path) -> Vec<String> {
+    let mut names: Vec<String> = fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .collect();
+    names.sort_unstable();
+    names
+}
+
+fn is_ignored_name(name: &str) -> bool {
+    IGNORED_NAMES.contains(&name) || name.starts_with("._") || library_lock::is_lock_file(name)
+}
+
+/// True when `path` is a file, or a folder with a file somewhere in it. What cannot be read counts.
+fn holds_files(path: &Path) -> bool {
+    match fs::symlink_metadata(path) {
+        Err(error) => error.kind() != ErrorKind::NotFound,
+        Ok(metadata) if !metadata.is_dir() => true,
+        Ok(_) => match fs::read_dir(path) {
+            Err(_) => true,
+            Ok(entries) => entries.flatten().any(|entry| {
+                !entry.file_name().to_str().is_some_and(is_ignored_name) && holds_files(&entry.path())
+            }),
+        },
     }
-    fs::create_dir_all(dest).map_err(|error| format!("Could not create {}: {error}", dest.display()))?;
-    for name in library_file_names() {
-        let from = src.join(&name);
-        if from.is_file() {
-            let to = dest.join(&name);
+}
+
+fn query_has_rows(path: &Path) -> rusqlite::Result<bool> {
+    let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+    conn.busy_timeout(Duration::from_secs(2))?;
+    // `samples` is the profile list; `genotypes` covers the oldest single-database layout.
+    for table in ["samples", "genotypes"] {
+        let present: bool = conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1)",
+            [table],
+            |row| row.get(0),
+        )?;
+        if present
+            && conn.query_row(&format!("SELECT EXISTS(SELECT 1 FROM {table})"), [], |row| {
+                row.get::<_, bool>(0)
+            })?
+        {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// True when the library holds something a person made: a profile. Empty folders and an empty
+/// profile database do not count; anything that cannot be read does, so it is never treated as free.
+pub(crate) fn has_user_data(dir: &Path) -> bool {
+    if dir.join("user_genome.db.enc").exists() {
+        return true;
+    }
+    let profile_folder = match fs::read_dir(paths::samples_dir(dir)) {
+        Ok(entries) => entries
+            .flatten()
+            .any(|entry| entry.path().is_dir() && holds_files(&entry.path())),
+        Err(error) => error.kind() != ErrorKind::NotFound,
+    };
+    if profile_folder {
+        return true;
+    }
+    if child_names(dir).iter().any(|name| name.starts_with(LEFTOVER_PREFIX)) {
+        return true;
+    }
+    let registry = paths::db_path(dir);
+    match registry.try_exists() {
+        Ok(false) => false,
+        Ok(true) => query_has_rows(&registry).unwrap_or(true),
+        Err(_) => true,
+    }
+}
+
+/// True when something was downloaded into the library.
+fn has_downloads(dir: &Path) -> bool {
+    ["GRCh37_to_GRCh38.chain.gz", "GRCh38_to_GRCh37.chain.gz"]
+        .iter()
+        .any(|name| dir.join(name).is_file())
+        || ["references", "raw_downloads", "gnomad_indexes"]
+            .iter()
+            .any(|name| holds_files(&dir.join(name)))
+}
+
+/// Which of the macOS default libraries (beside the app, per-user) are real.
+fn mac_libraries(adjacent: &Path, per_user: &Path) -> (bool, bool) {
+    let adjacent_real =
+        has_user_data(adjacent) || (has_downloads(adjacent) && !has_downloads(per_user));
+    (adjacent_real, has_user_data(per_user))
+}
+
+/// What the app wrote in `dir`, relative to it. `whole` is for the app's own folders; elsewhere a
+/// person may have their own `samples`, `references` or `exports`, so only the app's content counts.
+fn library_items(dir: &Path, whole: bool) -> Vec<PathBuf> {
+    let mut items: Vec<PathBuf> = library_file_names()
+        .filter(|name| dir.join(name).is_file())
+        .map(PathBuf::from)
+        .collect();
+    items.extend(
+        child_names(dir)
+            .into_iter()
+            .filter(|name| name.starts_with(LEFTOVER_PREFIX))
+            .map(PathBuf::from),
+    );
+    let whole_dirs = if whole { LIBRARY_DIRS } else { APP_NAME_DIRS };
+    items.extend(
+        whole_dirs
+            .iter()
+            .copied()
+            .filter(|name| dir.join(name).is_dir())
+            .map(PathBuf::from),
+    );
+    if whole {
+        return items;
+    }
+    for parent in SHARED_NAME_DIRS.iter().copied() {
+        let ours = |name: &str| match parent {
+            "samples" => !name.is_empty() && name.bytes().all(|byte| byte.is_ascii_digit()),
+            "references" => name.starts_with("gwas-catalog-"),
+            "exports" => name == "pack_drafts",
+            _ => RAW_DOWNLOAD_DIRS.contains(&name) || LIBRARY_DATABASES.iter().any(|db| name.starts_with(db)),
+        };
+        items.extend(
+            child_names(&dir.join(parent))
+                .into_iter()
+                .filter(|name| ours(name))
+                .map(|name| Path::new(parent).join(name)),
+        );
+    }
+    items
+}
+
+/// Removes the folders that held `items`, when nothing else is left in them.
+fn remove_emptied_parents(root: &Path, items: &[PathBuf]) {
+    let parents: BTreeSet<&Path> = items
+        .iter()
+        .filter_map(|item| item.parent())
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .collect();
+    for parent in parents {
+        let _ = fs::remove_dir(root.join(parent));
+    }
+}
+
+fn copy_library(src: &Path, dest: &Path, whole: bool) -> Result<(), String> {
+    for item in library_items(src, whole) {
+        let from = src.join(&item);
+        let to = dest.join(&item);
+        if from.is_dir() {
+            copy_dir_recursive(&from, &to)?;
+        } else {
+            if let Some(parent) = to.parent() {
+                fs::create_dir_all(parent)
+                    .map_err(|error| format!("Could not create {}: {error}", parent.display()))?;
+            }
             fs::copy(&from, &to).map_err(|error| format!("Could not copy {}: {error}", from.display()))?;
         }
     }
-    for name in LIBRARY_DIRS {
-        let from = src.join(name);
-        if from.is_dir() {
-            copy_dir_recursive(&from, &dest.join(name))?;
+    Ok(())
+}
+
+/// Every copied file must be as long as its original.
+fn verify_copy(copy: &Path, original: &Path) -> Result<(), String> {
+    for name in child_names(copy) {
+        let (copied, source) = (copy.join(&name), original.join(&name));
+        if copied.is_dir() {
+            verify_copy(&copied, &source)?;
+            continue;
+        }
+        let length = |path: &Path| fs::metadata(path).map(|metadata| metadata.len()).ok();
+        if length(&copied) != length(&source) {
+            return Err(format!("The copy of {} is incomplete.", source.display()));
         }
     }
     Ok(())
+}
+
+/// Renames `from` to `to`, going into folders both sides already have.
+fn merge_rename(from: &Path, to: &Path, moved: &mut Vec<(PathBuf, PathBuf)>) -> Result<(), String> {
+    if from.is_dir() && to.is_dir() {
+        for name in child_names(from) {
+            merge_rename(&from.join(&name), &to.join(&name), moved)?;
+        }
+        return Ok(());
+    }
+    fs::rename(from, to).map_err(|error| format!("Could not put {} in place: {error}", to.display()))?;
+    moved.push((from.to_path_buf(), to.to_path_buf()));
+    Ok(())
+}
+
+/// Moves a finished copy from `staging` into `dest`, all or nothing. The profile database goes
+/// last, so a folder interrupted here never looks like a complete library.
+fn publish_copy(staging: &Path, dest: &Path) -> Result<(), String> {
+    for database in LIBRARY_DATABASES {
+        if staging.join(database).is_file() {
+            // A leftover write-ahead log must not be replayed into the copied database.
+            for suffix in DATABASE_SUFFIXES.iter().filter(|suffix| !suffix.is_empty()) {
+                let _ = fs::remove_file(dest.join(format!("{database}{suffix}")));
+            }
+        }
+    }
+    let mut names = child_names(staging);
+    names.sort_by_key(|name| name.starts_with("user_genome.db"));
+    let mut moved = Vec::new();
+    for name in names {
+        if let Err(error) = merge_rename(&staging.join(&name), &dest.join(&name), &mut moved) {
+            for (from, to) in moved.into_iter().rev() {
+                let _ = fs::rename(to, from);
+            }
+            return Err(error);
+        }
+    }
+    Ok(())
+}
+
+/// Copies the library in `src` into `dest` through a staging folder inside it, so a failure never
+/// leaves a partial library behind.
+fn copy_library_staged(src: &Path, dest: &Path, whole: bool) -> Result<(), String> {
+    let staging = dest.join(INCOMING_DIR);
+    if staging.exists() {
+        fs::remove_dir_all(&staging)
+            .map_err(|error| format!("Could not clear {}: {error}", staging.display()))?;
+    }
+    fs::create_dir_all(&staging)
+        .map_err(|error| format!("Could not create {}: {error}", staging.display()))?;
+    let result = copy_library(src, &staging, whole)
+        .and_then(|()| verify_copy(&staging, src))
+        .and_then(|()| publish_copy(&staging, dest));
+    let _ = fs::remove_dir_all(&staging);
+    result
 }
 
 fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<(), String> {
@@ -525,21 +790,30 @@ fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn erase_library_leaves(dir: &Path) -> Result<(), String> {
-    for name in library_file_names() {
-        let path = dir.join(&name);
-        if path.exists() {
-            fs::remove_file(&path).map_err(|error| format!("Could not remove {}: {error}", path.display()))?;
-        }
-    }
-    for name in LIBRARY_DIRS {
-        let path = dir.join(name);
-        if path.is_dir() {
+fn erase_library_leaves(dir: &Path, whole: bool) -> Result<(), String> {
+    let items = library_items(dir, whole);
+    for item in &items {
+        let path = dir.join(item);
+        let removed = if path.is_dir() {
             fs::remove_dir_all(&path)
-                .map_err(|error| format!("Could not remove {}: {error}", path.display()))?;
-        }
+        } else {
+            fs::remove_file(&path)
+        };
+        removed.map_err(|error| format!("Could not remove {}: {error}", path.display()))?;
+    }
+    if !whole {
+        remove_emptied_parents(dir, &items);
     }
     Ok(())
+}
+
+/// Libraries in the app's own support folder that are not in use: set aside or half moved.
+fn parked_libraries(per_user_home: &Path) -> Vec<PathBuf> {
+    child_names(per_user_home)
+        .into_iter()
+        .filter(|name| name == ADOPT_STAGING_DIR || name.starts_with("Data.previous"))
+        .map(|name| per_user_home.join(name))
+        .collect()
 }
 
 fn webview_cache_dirs() -> Vec<PathBuf> {
@@ -626,22 +900,20 @@ fn owned_by_same_user(_source: &Path, _per_user_home: &Path) -> bool {
 const ADOPT_REQUEST_FILE: &str = "adopt-library.txt";
 
 /// The library in `folder`, or in its `Data/` (the folder an older app sat in).
-fn older_library_in(folder: &Path) -> Option<PathBuf> {
+pub(crate) fn older_library_in(folder: &Path) -> Option<PathBuf> {
     [folder.to_path_buf(), folder.join("Data")]
         .into_iter()
         .find(|dir| dir.join("user_genome.db").is_file() || dir.join("user_genome.db.enc").is_file())
 }
 
-fn has_profiles(dir: &Path) -> bool {
-    paths::samples_dir(dir)
-        .read_dir()
-        .is_ok_and(|entries| entries.flatten().any(|entry| entry.path().is_dir()))
-}
-
-/// Records that `source` should replace a library that has no profiles yet. Returns the folder it
-/// will be in after the restart.
-fn request_adoption(source: &Path, current: &Path, inputs: &DataDirInputs) -> Result<PathBuf, String> {
-    if has_profiles(current) {
+/// Records that `source` should become the app's library, replacing one without profiles. Nothing
+/// else changes until the move succeeds. Returns the folder it will be in after the restart.
+pub(crate) fn request_adoption(source: &Path, current: &Path, inputs: &DataDirInputs) -> Result<PathBuf, String> {
+    let dest = inputs.per_user_home.join("Data");
+    if [current, dest.as_path()]
+        .iter()
+        .any(|held| !same_path(held, source) && has_user_data(held))
+    {
         return Err("This library already has profiles, so an older library cannot be brought in over it.".to_string());
     }
     fs::create_dir_all(&inputs.per_user_home)
@@ -650,26 +922,48 @@ fn request_adoption(source: &Path, current: &Path, inputs: &DataDirInputs) -> Re
         &inputs.per_user_home.join(ADOPT_REQUEST_FILE),
         source.to_string_lossy().as_bytes(),
     )?;
-    reset_pointer(inputs)?;
-    Ok(inputs.per_user_home.join("Data"))
+    Ok(dest)
+}
+
+/// The library waiting to be moved into Application Support.
+pub(crate) fn pending_adoption(inputs: &DataDirInputs) -> Option<PathBuf> {
+    let picked = fs::read_to_string(inputs.per_user_home.join(ADOPT_REQUEST_FILE)).ok()?;
+    let picked = picked.trim();
+    (!picked.is_empty()).then(|| PathBuf::from(picked))
+}
+
+/// Forgets a waiting move. One that is already half done is kept, so that it can finish.
+pub(crate) fn cancel_adoption(inputs: &DataDirInputs) {
+    if !inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir() {
+        let _ = fs::remove_file(inputs.per_user_home.join(ADOPT_REQUEST_FILE));
+    }
 }
 
 /// macOS: move a library into Application Support, so it is not left on the Desktop (which iCloud
 /// can sync) or in /Applications. That is the one the user picked, or else one that 0.2.17 or
 /// earlier kept beside the app. A library on another drive (`/Volumes`) or in a folder the user
-/// chose stays put.
+/// chose stays put. On an error the request and the pointer stay as they were.
 pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String> {
     if !inputs.mac_app_bundle {
         return Ok(false);
     }
-    let request = inputs.per_user_home.join(ADOPT_REQUEST_FILE);
-    if let Ok(picked) = fs::read_to_string(&request) {
-        let source = PathBuf::from(picked.trim());
-        let resuming = inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir();
-        let moved = (resuming || older_library_in(&source).is_some())
-            && move_into_app_support(&source, inputs, has_profiles)?;
-        let _ = fs::remove_file(request);
-        return Ok(moved);
+    let resuming = inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir();
+    if let Some(source) = pending_adoption(inputs) {
+        if !resuming && older_library_in(&source).is_none() {
+            return Err(format!(
+                "Could not open the older library at {}. If macOS asked for access to that folder, allow it in System Settings, Privacy & Security, Files and Folders, then restart.",
+                source.display()
+            ));
+        }
+        if !move_into_app_support(&source, inputs)? {
+            return Err(format!(
+                "The library at {} was not moved: the app's own library already has profiles, or that folder belongs to another account.",
+                source.display()
+            ));
+        }
+        reset_pointer(inputs)?;
+        let _ = fs::remove_file(inputs.per_user_home.join(ADOPT_REQUEST_FILE));
+        return Ok(true);
     }
     let chosen = inputs.env_override.as_deref().is_some_and(|raw| !raw.trim().is_empty())
         || pointer_path_for_user(inputs.pointer_contents.as_deref(), &sanitize_username(&inputs.username))
@@ -677,20 +971,37 @@ pub fn adopt_adjacent_mac_library(inputs: &DataDirInputs) -> Result<bool, String
     if chosen || inputs.portable_root.starts_with("/Volumes") {
         return Ok(false);
     }
-    let resuming = inputs.per_user_home.join(ADOPT_STAGING_DIR).is_dir();
     if !resuming && (!inputs.adjacent_library || inputs.per_user_library || !inputs.adjacent_writable) {
         return Ok(false);
     }
-    move_into_app_support(&inputs.portable_root.join("Data"), inputs, library_looks_occupied)
+    move_into_app_support(&inputs.portable_root.join("Data"), inputs)
+}
+
+/// The first of `name`, `name-2`, … in `parent` that is free.
+fn free_name(parent: &Path, name: &str) -> PathBuf {
+    let mut path = parent.join(name);
+    let mut number = 1;
+    while path.exists() {
+        number += 1;
+        path = parent.join(format!("{name}-{number}"));
+    }
+    path
+}
+
+/// A write-ahead log beside a newer database must not join the one already moved.
+fn is_stray_sidecar(source: &Path, staging: &Path, item: &Path) -> bool {
+    let Some(name) = item.to_str() else {
+        return false;
+    };
+    DATABASE_SUFFIXES.iter().filter(|suffix| !suffix.is_empty()).any(|suffix| {
+        name.strip_suffix(suffix)
+            .is_some_and(|database| source.join(database).exists() && staging.join(database).exists())
+    })
 }
 
 /// Entries are renamed, never copied or deleted, through a staging folder so that an interrupted
-/// move resumes on the next launch. `keep` says whether the library already there must stay.
-fn move_into_app_support(
-    source: &Path,
-    inputs: &DataDirInputs,
-    keep: fn(&Path) -> bool,
-) -> Result<bool, String> {
+/// move resumes on the next launch. A library with profiles is never replaced.
+fn move_into_app_support(source: &Path, inputs: &DataDirInputs) -> Result<bool, String> {
     let dest = inputs.per_user_home.join("Data");
     let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
     fs::create_dir_all(&inputs.per_user_home)
@@ -698,44 +1009,62 @@ fn move_into_app_support(
     if source.is_dir() && !owned_by_same_user(source, &inputs.per_user_home) {
         return Ok(false);
     }
-    // What is already there is set aside, never overwritten.
-    if dest.exists() {
-        if keep(&dest) {
-            return Ok(false);
-        }
-        if fs::remove_dir(&dest).is_err() {
-            let mut aside = inputs.per_user_home.join("Data.previous");
-            let mut number = 1;
-            while aside.exists() {
-                number += 1;
-                aside = inputs.per_user_home.join(format!("Data.previous-{number}"));
-            }
-            fs::rename(&dest, &aside)
-                .map_err(|error| format!("Could not set aside {}: {error}", dest.display()))?;
-        }
+    if has_user_data(&dest) {
+        return Ok(false);
+    }
+    if library_lock::lock_held_elsewhere(source)
+        || library_lock::other_app_running()
+        || library_lock::database_open_elsewhere(&paths::db_path(source))
+    {
+        return Err("Another copy of Genomics Caddy has the older library open, so it was not moved. Quit it, then open this app again.".to_string());
     }
     fs::create_dir_all(&staging)
         .map_err(|error| format!("Could not create {}: {error}", staging.display()))?;
 
-    let names = library_file_names().chain(LIBRARY_DIRS.iter().map(|name| (*name).to_string()));
-    let mut moved: Vec<String> = Vec::new();
-    for name in names {
-        let from = source.join(&name);
-        if !from.exists() {
+    let items = library_items(source, is_app_folder(source, inputs));
+    let mut moved: Vec<&PathBuf> = Vec::new();
+    let undo = |moved: &[&PathBuf]| {
+        for item in moved {
+            let _ = fs::rename(staging.join(item), source.join(item));
+        }
+        for dir in SHARED_NAME_DIRS {
+            let _ = fs::remove_dir(staging.join(dir));
+        }
+        let _ = fs::remove_dir(&staging);
+    };
+    for item in &items {
+        let from = source.join(item);
+        let to = staging.join(item);
+        // A resumed move never overwrites what it already moved.
+        if to.exists() || is_stray_sidecar(source, &staging, item) {
             continue;
         }
-        if let Err(error) = fs::rename(&from, staging.join(&name)) {
-            for done in &moved {
-                let _ = fs::rename(staging.join(done), source.join(done));
-            }
-            let _ = fs::remove_dir(&staging);
+        let parent = to.parent().unwrap_or(&staging);
+        if let Err(error) = fs::create_dir_all(parent).and_then(|()| fs::rename(&from, &to)) {
+            undo(&moved);
             return Err(format!("Could not move {}: {error}", from.display()));
         }
-        moved.push(name);
+        moved.push(item);
     }
-    fs::rename(&staging, &dest)
-        .map_err(|error| format!("Could not finish moving the library to {}: {error}", dest.display()))?;
+    // What is already there is set aside, never overwritten, and only once the move has worked.
+    let mut aside = None;
+    if dest.exists() && fs::remove_dir(&dest).is_err() {
+        let path = free_name(&inputs.per_user_home, "Data.previous");
+        if let Err(error) = fs::rename(&dest, &path) {
+            undo(&moved);
+            return Err(format!("Could not set aside {}: {error}", dest.display()));
+        }
+        aside = Some(path);
+    }
+    if let Err(error) = fs::rename(&staging, &dest) {
+        if let Some(aside) = aside {
+            let _ = fs::rename(aside, &dest);
+        }
+        undo(&moved);
+        return Err(format!("Could not finish moving the library to {}: {error}", dest.display()));
+    }
     // Only removed when nothing else is left in them.
+    remove_emptied_parents(source, &items);
     if let Some(beside) = source.parent() {
         let _ = fs::remove_file(beside.join(UNINSTALL_HINT_FILE));
     }
@@ -748,9 +1077,16 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
         fs::create_dir_all(dest)
             .map_err(|error| format!("Could not create {}: {error}", dest.display()))?;
     }
-    let dest = dest
+    let mut dest = dest
         .canonicalize()
         .map_err(|error| format!("Could not resolve {}: {error}", dest.display()))?;
+    // "Use" on an older app folder means the library in its `Data/`.
+    let found = older_library_in(&dest);
+    if mode == RelocateMode::Use
+        && let Some(library) = &found
+    {
+        dest.clone_from(library);
+    }
     // Compare like with like: `dest` is canonical, so `current` must be too. A library reached through a
     // symlink (macOS /var is /private/var, and any symlinked home or drive) would otherwise never look
     // like it contains a destination inside itself, and Move could copy the library into itself.
@@ -765,19 +1101,24 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     if inputs.mac_app_bundle
         && std::env::var_os("HOME").is_some_and(|home| is_icloud_folder(&dest, Path::new(&home)))
     {
-        if mode == RelocateMode::Use
-            && let Some(source) = older_library_in(&dest)
-        {
-            return request_adoption(&source, current, inputs);
+        if mode == RelocateMode::Use && found.is_some() {
+            return request_adoption(&dest, current, inputs);
         }
         return Err("iCloud can upload Desktop, Documents and iCloud Drive. Choose a folder outside them.".to_string());
     }
-    // "Use" opens whatever is in the folder. "Move" copies over it, so it must not hold a library.
-    if mode == RelocateMode::Move {
-        if library_looks_occupied(&dest) && dest != current {
+    // "Use" opens a library or starts one in an empty folder. "Move" needs an empty folder, so it
+    // overwrites nothing and "Erase" or uninstall never reaches anyone else's files.
+    if mode == RelocateMode::Use && dest != current && found.is_none() && holds_files(&dest) {
+        return Err("That folder has other files and no Genomics Caddy library (or it could not be read). Choose your library folder, its Data folder, or an empty folder.".to_string());
+    }
+    if mode == RelocateMode::Move && dest != current {
+        if found.as_deref().is_some_and(has_user_data) || has_user_data(&dest) {
             return Err("That folder already has a Genomics Caddy library. Choose \"Use this folder\" to open it.".to_string());
         }
-        copy_library(current, &dest)?;
+        if holds_files(&dest) {
+            return Err("That folder is not empty. Move needs an empty folder, so nothing is overwritten. Make a new folder for the library.".to_string());
+        }
+        copy_library_staged(current, &dest, is_app_folder(current, inputs))?;
     }
     let username = sanitize_username(&inputs.username);
     let pointer_path = pointer_path(inputs);
@@ -799,7 +1140,12 @@ pub fn relocate_library(current: &Path, dest: &Path, mode: RelocateMode, inputs:
     }
     write_pointer(&pointer_path, &file)?;
     write_uninstall_hint(&dest, inputs)?;
-    if mode == RelocateMode::Move && current != dest && erase_library_leaves(current).is_ok() {
+    // A newer choice replaces a move that was still waiting.
+    cancel_adoption(inputs);
+    if mode == RelocateMode::Move
+        && current != dest
+        && erase_library_leaves(current, is_app_folder(current, inputs)).is_ok()
+    {
         file.pending_delete.remove(&username);
         write_pointer(&pointer_path, &file)?;
     }
@@ -838,12 +1184,24 @@ pub fn open_library_dir(app: AppHandle) -> Result<(), String> {
         .map_err(|error| format!("Could not reveal the library folder: {error}"))
 }
 
-#[tauri::command]
-pub fn set_library_dir(dest: String, mode: String) -> Result<LibraryStatus, String> {
-    let relocate = RelocateMode::parse(&mode)?;
+/// True when another process has `dir` open.
+pub(crate) fn in_use_elsewhere(dir: &Path) -> bool {
+    library_lock::lock_held_elsewhere(dir) || library_lock::other_app_running()
+}
+
+pub(crate) const OPEN_ELSEWHERE_MESSAGE: &str =
+    "Another copy of Genomics Caddy, or a tool using this library, is open. Quit it, then try again.";
+
+fn set_library_dir_blocking(dest: &str, mode: &str) -> Result<LibraryStatus, String> {
+    let relocate = RelocateMode::parse(mode)?;
+    let change = LibraryChange::start()?;
     let inputs = gather_inputs(None);
     let current = paths::resolve_data_dir();
-    let path = relocate_library(&current, Path::new(&dest), relocate, &inputs)?;
+    if relocate == RelocateMode::Move && in_use_elsewhere(&current) {
+        return Err(OPEN_ELSEWHERE_MESSAGE.to_string());
+    }
+    let path = relocate_library(&current, Path::new(dest), relocate, &inputs)?;
+    change.keep_until_restart();
     let resolved = ResolvedDataDir {
         path,
         mode: DataDirMode::CustomPointer,
@@ -851,10 +1209,21 @@ pub fn set_library_dir(dest: String, mode: String) -> Result<LibraryStatus, Stri
     Ok(status_from_resolved(&resolved, &inputs))
 }
 
+/// Async so that copying a large library does not freeze the window.
+#[tauri::command]
+pub async fn set_library_dir(dest: String, mode: String) -> Result<LibraryStatus, String> {
+    tauri::async_runtime::spawn_blocking(move || set_library_dir_blocking(&dest, &mode))
+        .await
+        .map_err(|error| format!("The library change stopped unexpectedly: {error}"))?
+}
+
 #[tauri::command]
 pub fn reset_library_dir() -> Result<LibraryStatus, String> {
+    let change = LibraryChange::start()?;
     let inputs = gather_inputs(None);
     reset_pointer(&inputs)?;
+    cancel_adoption(&inputs);
+    change.keep_until_restart();
     let resolved = resolve_from_inputs(&DataDirInputs {
         pointer_contents: None,
         env_override: None,
@@ -863,13 +1232,33 @@ pub fn reset_library_dir() -> Result<LibraryStatus, String> {
     Ok(status_from_resolved(&resolved, &inputs))
 }
 
-#[tauri::command]
-pub fn erase_library_data() -> Result<(), String> {
+/// The uninstaller's erase of a folder the person chose: only what the app wrote there.
+pub fn erase_for_uninstall(dir: &Path) -> Result<(), String> {
+    if !dir.is_dir() {
+        return Ok(());
+    }
+    if in_use_elsewhere(dir) {
+        return Err(OPEN_ELSEWHERE_MESSAGE.to_string());
+    }
+    erase_library_leaves(dir, false)?;
+    crate::db::remove_all_profile_leftovers(dir)
+}
+
+fn erase_library_data_blocking() -> Result<(), String> {
+    let change = LibraryChange::start()?;
     let inputs = gather_inputs(None);
     let data_dir = paths::resolve_data_dir();
-    erase_library_leaves(&data_dir)?;
+    if in_use_elsewhere(&data_dir) {
+        return Err(OPEN_ELSEWHERE_MESSAGE.to_string());
+    }
+    erase_library_leaves(&data_dir, is_app_folder(&data_dir, &inputs))?;
     // Folders from an interrupted profile replacement or deletion hold genotypes too.
     crate::db::remove_all_profile_leftovers(&data_dir)?;
+    for parked in parked_libraries(&inputs.per_user_home) {
+        erase_library_leaves(&parked, true)?;
+        let _ = fs::remove_dir(parked);
+    }
+    let _ = fs::remove_file(inputs.per_user_home.join(ADOPT_REQUEST_FILE));
     reset_pointer(&inputs)?;
     for cache_root in webview_cache_dirs() {
         for leaf in ["WebKitCache", "CacheStorage", "GPUCache"] {
@@ -879,12 +1268,37 @@ pub fn erase_library_data() -> Result<(), String> {
             }
         }
     }
+    // Or the next start would carry the old version's saved health context back in.
+    #[cfg(target_os = "macos")]
+    crate::webview_storage::forget_old_storage();
+    change.keep_until_restart();
     Ok(())
+}
+
+#[tauri::command]
+pub async fn erase_library_data() -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(erase_library_data_blocking)
+        .await
+        .map_err(|error| format!("Erasing stopped unexpectedly: {error}"))?
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn uninstall_erase_keeps_the_persons_own_files() {
+        let folder = temp_dir("uninstall");
+        fs::create_dir_all(folder.join("exports")).expect("folders");
+        fs::write(folder.join("user_genome.db"), "synthetic").expect("database");
+        fs::write(folder.join("exports/holiday.txt"), "mine").expect("own file");
+        fs::write(folder.join("notes.txt"), "mine").expect("own file");
+        erase_for_uninstall(&folder).expect("erase");
+        assert!(!folder.join("user_genome.db").exists());
+        assert!(folder.join("exports/holiday.txt").is_file());
+        assert!(folder.join("notes.txt").is_file());
+        let _ = fs::remove_dir_all(folder);
+    }
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     static TEST_COUNTER: AtomicUsize = AtomicUsize::new(0);
@@ -923,7 +1337,7 @@ mod tests {
         fs::create_dir_all(&sample_dir).expect("sample dir");
         fs::write(sample_dir.join("genome.db"), b"synthetic").expect("db stand-in");
         fs::write(sample_dir.join(crate::report_cache::CACHE_FILE_NAME), b"synthetic").expect("saved report");
-        erase_library_leaves(&data_dir).expect("erase");
+        erase_library_leaves(&data_dir, true).expect("erase");
         assert!(!sample_dir.join(crate::report_cache::CACHE_FILE_NAME).exists());
         assert!(!sample_dir.exists());
         let _ = fs::remove_dir_all(&data_dir);
@@ -1137,19 +1551,16 @@ mod tests {
         let old_app_folder = inputs.portable_root.clone();
         inputs.portable_root = root.join("Applications");
         inputs.adjacent_library = false;
+        // One launch of the new app: empty folders, an empty profile list and a download.
         let dest = inputs.per_user_home.join("Data");
-        fs::create_dir_all(dest.join("samples")).expect("fresh library");
-        fs::write(dest.join("user_genome.db"), "fresh").expect("fresh database");
+        launched_library(&dest);
 
         let source = older_library_in(&old_app_folder).expect("old library");
         assert_eq!(request_adoption(&source, &dest, &inputs), Ok(dest.clone()));
         assert!(adopt_adjacent_mac_library(&inputs).expect("adopt"));
 
         assert_eq!(fs::read_to_string(dest.join("user_genome.db")).expect("moved"), "user_genome.db");
-        assert_eq!(
-            fs::read_to_string(inputs.per_user_home.join("Data.previous/user_genome.db")).expect("kept"),
-            "fresh"
-        );
+        assert!(inputs.per_user_home.join("Data.previous").join(DOWNLOAD).is_file(), "download kept");
         assert!(!inputs.per_user_home.join(ADOPT_REQUEST_FILE).exists());
         // A library with profiles is never replaced.
         assert!(request_adoption(&source, &dest, &inputs).is_err());
@@ -1343,5 +1754,177 @@ mod tests {
         let inputs = base_inputs(root);
         apply_pending_deletes(&current, &inputs);
         assert!(!old.join("user_genome.db").is_file());
+    }
+
+    const DOWNLOAD: &str = "references/gwas-catalog-associations_ontology-annotated.tsv";
+
+    /// A profile database with `profiles` rows.
+    fn write_registry(dir: &Path, profiles: usize) {
+        let conn = Connection::open(dir.join("user_genome.db")).expect("registry");
+        conn.execute_batch("CREATE TABLE samples (id INTEGER PRIMARY KEY);").expect("schema");
+        for _ in 0..profiles {
+            conn.execute("INSERT INTO samples DEFAULT VALUES", []).expect("profile");
+        }
+    }
+
+    /// What one launch of the app leaves behind, plus a downloaded reference file.
+    fn launched_library(dir: &Path) {
+        paths::ensure_data_layout(dir).expect("layout");
+        write_registry(dir, 0);
+        fs::write(dir.join(DOWNLOAD), "downloaded").expect("download");
+    }
+
+    #[test]
+    fn only_profiles_make_a_library_occupied() {
+        let root = temp_dir("user-data");
+        let empty = root.join("launched");
+        launched_library(&empty);
+        assert!(!has_user_data(&empty));
+        assert!(has_downloads(&empty));
+        assert!(!has_user_data(&root.join("absent")));
+
+        let registered = root.join("registered");
+        fs::create_dir_all(&registered).expect("dir");
+        write_registry(&registered, 1);
+        assert!(has_user_data(&registered));
+
+        let folders = root.join("folders");
+        fs::create_dir_all(folders.join("samples/1")).expect("samples");
+        assert!(!has_user_data(&folders));
+        fs::write(folders.join("samples/1/genome.db"), "synthetic").expect("db");
+        assert!(has_user_data(&folders));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn macos_adopts_after_the_new_app_was_already_launched_once() {
+        let root = temp_dir("adopt-after-launch");
+        let mut inputs = adoptable_inputs(&root);
+        let dest = inputs.per_user_home.join("Data");
+        launched_library(&dest);
+        (inputs.adjacent_library, inputs.per_user_library) =
+            mac_libraries(&inputs.portable_root.join("Data"), &dest);
+        assert_eq!(resolve_from_inputs(&inputs).path, inputs.portable_root.join("Data"));
+        assert!(adopt_adjacent_mac_library(&inputs).expect("adopt"));
+        assert_eq!(fs::read_to_string(dest.join("user_genome.db")).expect("moved"), "user_genome.db");
+        assert!(inputs.per_user_home.join("Data.previous").join(DOWNLOAD).is_file());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn macos_failed_adoption_keeps_the_request_and_the_pointer() {
+        let root = temp_dir("adopt-failed");
+        let mut inputs = adoptable_inputs(&root);
+        inputs.adjacent_library = false;
+        let source = inputs.portable_root.join("Data");
+        request_adoption(&source, &root.join("current"), &inputs).expect("request");
+        let lock = fs::File::create(source.join(".gc-open-4000000000.lock")).expect("lock file");
+        lock.try_lock().expect("lock");
+        let error = adopt_adjacent_mac_library(&inputs).expect_err("open elsewhere");
+        assert!(error.contains("open"));
+        assert_eq!(pending_adoption(&inputs), Some(source.clone()));
+        assert!(source.join("user_genome.db").is_file());
+
+        drop(lock);
+        fs::rename(&source, root.join("hidden")).expect("unreadable stand-in");
+        assert!(adopt_adjacent_mac_library(&inputs).is_err());
+        assert_eq!(pending_adoption(&inputs), Some(source.clone()));
+        fs::rename(root.join("hidden"), &source).expect("back");
+        assert!(adopt_adjacent_mac_library(&inputs).expect("retry"));
+        assert_eq!(pending_adoption(&inputs), None);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_resumed_move_never_overwrites_what_was_already_moved() {
+        let root = temp_dir("adopt-resume-stray");
+        let inputs = adoptable_inputs(&root);
+        let source = inputs.portable_root.join("Data");
+        let staging = inputs.per_user_home.join(ADOPT_STAGING_DIR);
+        fs::create_dir_all(&staging).expect("staging");
+        fs::write(staging.join("user_genome.db"), "moved first").expect("moved");
+        fs::write(source.join("user_genome.db-wal"), "stray").expect("stray log");
+        assert!(adopt_adjacent_mac_library(&inputs).expect("resume"));
+        let dest = inputs.per_user_home.join("Data");
+        assert_eq!(fs::read_to_string(dest.join("user_genome.db")).expect("kept"), "moved first");
+        assert!(!dest.join("user_genome.db-wal").exists());
+        assert!(source.join("user_genome.db").is_file(), "the newer file is left, not lost");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn use_opens_the_data_folder_inside_an_older_app_folder() {
+        let root = temp_dir("use-app-folder");
+        let current = root.join("Data");
+        let old_app = root.join("GenomicsCaddy");
+        fs::create_dir_all(&current).expect("current");
+        fs::create_dir_all(old_app.join("Data")).expect("old");
+        fs::write(old_app.join("Data/user_genome.db"), "old").expect("db");
+        fs::write(old_app.join("DNA-Tools.exe"), "app").expect("exe");
+        let chosen = relocate_library(&current, &old_app, RelocateMode::Use, &base_inputs(root.clone()))
+            .expect("use");
+        assert_eq!(chosen, old_app.join("Data").canonicalize().expect("canonical"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn use_and_move_refuse_a_folder_with_other_files() {
+        let root = temp_dir("unrelated");
+        let current = root.join("Data");
+        let other = root.join("project");
+        fs::create_dir_all(&current).expect("current");
+        fs::create_dir_all(other.join("exports")).expect("other");
+        fs::write(other.join("exports/mine.txt"), "mine").expect("file");
+        let inputs = base_inputs(root.clone());
+        for mode in [RelocateMode::Use, RelocateMode::Move] {
+            assert!(relocate_library(&current, &other, mode, &inputs).is_err());
+        }
+        assert!(!root.join("data-location.json").exists());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn erase_outside_the_app_folder_keeps_the_persons_files() {
+        let dir = temp_dir("erase-shared");
+        let ours = [
+            "user_genome.db",
+            "samples/2/genome.db",
+            DOWNLOAD,
+            "exports/pack_drafts/draft.json",
+            "raw_downloads/clinvar/a.vcf.gz",
+        ];
+        let theirs = ["samples/notes/a.txt", "references/paper.pdf", "exports/mine.csv", "readme.txt"];
+        for name in ours.iter().chain(&theirs) {
+            let path = dir.join(name);
+            fs::create_dir_all(path.parent().expect("parent")).expect("folders");
+            fs::write(path, name).expect("seed");
+        }
+        erase_library_leaves(&dir, false).expect("erase");
+        for name in ours {
+            assert!(!dir.join(name).exists(), "{name} was left");
+        }
+        for name in theirs {
+            assert!(dir.join(name).is_file(), "{name} was erased");
+        }
+        assert!(!dir.join("raw_downloads").exists());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn a_failed_copy_leaves_nothing_in_the_destination() {
+        let root = temp_dir("staged");
+        let src = root.join("src");
+        let dest = root.join("dest");
+        fs::create_dir_all(&src).expect("src");
+        // A folder where the profile database has to go makes the last step fail.
+        fs::create_dir_all(dest.join("user_genome.db")).expect("blocker");
+        for name in ["user_genome.db", "clinvar.db"] {
+            fs::write(src.join(name), name).expect("seed");
+        }
+        assert!(copy_library_staged(&src, &dest, true).is_err());
+        assert!(!dest.join("clinvar.db").exists());
+        assert!(!dest.join(INCOMING_DIR).exists());
+        assert!(src.join("clinvar.db").is_file());
+        let _ = fs::remove_dir_all(root);
     }
 }

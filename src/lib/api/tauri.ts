@@ -74,7 +74,9 @@ export async function resetLibraryDir(): Promise<LibraryStatus> {
 }
 
 export async function eraseLibraryData(): Promise<void> {
-  return invoke<void>("erase_library_data");
+  await invoke<void>("erase_library_data");
+  // Medications, allergies and the diary are saved by the webview, not in the library.
+  localStorage.clear();
 }
 
 export async function getAppBootstrap(): Promise<AppBootstrapStatus> {
@@ -108,6 +110,11 @@ export async function closeDuringImport(): Promise<void> {
 
 export async function inspectGenome(filePath: string): Promise<GenomeImportPreview> {
   return invoke<GenomeImportPreview>("inspect_genome", { filePath });
+}
+
+/** Frees the records a file check kept for its import, after the person cancels. */
+export async function discardGenomeCheck(): Promise<void> {
+  return invoke<void>("discard_genome_check");
 }
 
 export async function getSamples(): Promise<GenomeSample[]> {

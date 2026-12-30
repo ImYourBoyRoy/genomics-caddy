@@ -27,7 +27,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   import type { ReferenceStatusDetails } from '../../api/tauri';
   import type { GnomadReadinessStatus } from '../../types/research';
   import { PRIMARY_CATALOG_IDS } from '../../utils/primaryCatalogs';
-  import { autoRetryDelay, decideAutoMaintenance, launchCheckDecision, referenceUpdateNote } from '../../utils/referenceAutoMaintain';
+  import { autoRetryDelay, decideAutoMaintenance, effectiveCheckTiming, launchCheckDecision, referenceUpdateNote } from '../../utils/referenceAutoMaintain';
   import {
     clearAssetsRemoved,
     dismissModeNotice,
@@ -305,11 +305,27 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let lastReferenceStatusCheckAt = 0;
   // When the sources are checked: 'launch' = at most one check per 24 h when the app opens, 'manual' = only the Check button.
   let referenceCheckTiming = $state<ReferenceCheckTiming>(getReferenceCheckTiming());
+  let referenceMode = $state<ReferenceUpdateMode>(getReferenceUpdateMode());
+
+  /** The timing that applies: manual update mode never asks a publisher on its own. */
+  function autoCheckTiming(): ReferenceCheckTiming {
+    return effectiveCheckTiming(referenceMode, referenceCheckTiming);
+  }
+
+  /** Re-plan after the mode or the timing changed. */
+  function rescheduleReferenceStatusCheck(): void {
+    if (autoCheckTiming() === 'manual') {
+      if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
+      referenceStatusTimer = null;
+    } else {
+      scheduleReferenceStatusCheck(Math.max(60_000, lastReferenceStatusCheckAt + REFERENCE_STATUS_INTERVAL_MS - Date.now()));
+    }
+  }
 
   function scheduleReferenceStatusCheck(delayMs: number): void {
     if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
     referenceStatusTimer = null;
-    if (referenceCheckTiming === 'manual') return; // manual timing: nothing is ever scheduled
+    if (autoCheckTiming() === 'manual') return; // manual mode or timing: nothing is ever scheduled
     referenceStatusTimer = setTimeout(() => {
       referenceStatusTimer = null;
       void runScheduledReferenceStatusCheck();
@@ -319,7 +335,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   function scheduleAfterReferenceStatusCheck(result: StatusRefreshResult): void {
     if (result === 'stale') return;
     lastReferenceStatusCheckAt = Date.now();
-    if (referenceCheckTiming === 'manual') return; // a manual press never schedules the next check or a retry
+    if (autoCheckTiming() === 'manual') return; // a manual press never schedules the next check or a retry
     if (result === 'ready') {
       referenceStatusFailures = 0;
       scheduleReferenceStatusCheck(REFERENCE_STATUS_INTERVAL_MS);
@@ -331,7 +347,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function runScheduledReferenceStatusCheck(): Promise<void> {
-    if (!isTauri() || referenceCheckTiming === 'manual') return;
+    if (!isTauri() || autoCheckTiming() === 'manual') return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       scheduleReferenceStatusCheck(REFERENCE_STATUS_RETRY_DELAYS_MS[0]);
       return;
@@ -348,7 +364,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   function handleReferenceNetworkOnline(): void {
-    if (referenceCheckTiming === 'manual') return;
+    if (autoCheckTiming() === 'manual') return;
     // Coming back online only re-checks when a check is due or the last one failed.
     if (referenceStatusFailures === 0 && Date.now() - lastReferenceStatusCheckAt < REFERENCE_STATUS_INTERVAL_MS) return;
     scheduleReferenceStatusCheck(0);
@@ -362,12 +378,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
     if (isCheckingStatus) return;
     const inventory = await getLocalInventoryForLaunch();
     const decision = launchCheckDecision(
-      referenceCheckTiming,
+      autoCheckTiming(),
       (inventory?.tiers ?? []).flatMap((tier) => tier.assets),
       Date.now(),
     );
     // No local inventory (older backend): fall back to the normal check unless the person chose manual timing.
-    if (decision.run || (!inventory && referenceCheckTiming === 'launch')) {
+    if (decision.run || (!inventory && autoCheckTiming() === 'launch')) {
       await loadSettingsAndStatus();
       return;
     }
@@ -379,14 +395,14 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
     // The local files are already in the shared inventory store (seeded at mount), so there is nothing to assign here.
     if (decision.lastCheckedMs > 0) lastReferenceStatusCheckAt = decision.lastCheckedMs;
-    setUpdateState('ready', referenceCheckTiming === 'manual'
+    setUpdateState('ready', autoCheckTiming() === 'manual'
       ? 'Local resources loaded. Press Check for updates when you want to look for newer versions.'
       : 'Local resources loaded. Checked within the last day.');
-    if (referenceCheckTiming === 'launch') scheduleReferenceStatusCheck(Math.max(60_000, decision.checkDueInMs));
+    if (autoCheckTiming() === 'launch') scheduleReferenceStatusCheck(Math.max(60_000, decision.checkDueInMs));
   }
 
   function handleReferenceVisibilityChange(): void {
-    if (referenceCheckTiming === 'manual') return;
+    if (autoCheckTiming() === 'manual') return;
     const elapsed = Date.now() - lastReferenceStatusCheckAt;
     if (
       document.visibilityState === 'visible'
@@ -460,6 +476,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
     } catch (err) {
       console.error('Failed to get reference status details:', err);
     }
+    // Reading gnomAD readiness asks the publisher for its newest release, so it waits until that section is open.
+    if (!(settingsOpen && settingsSection === 'data')) return;
     try {
       gnomadReadiness = await getGnomadReadiness();
     } catch (err) {
@@ -654,7 +672,11 @@ import { onMount, onDestroy, untrack } from 'svelte';
             : `Nothing missing — ${skipped} asset(s) already current`,
         };
       }
-      if (allErrors.length === 0) {
+      const stopped = results.some((r) => (r.cancelled?.length ?? 0) > 0);
+      if (stopped && allErrors.length === 0) {
+        setUpdateState('ready', 'Stopped. Partly saved files are kept and will resume.');
+        if (results.some((r) => r.assets_synced.length > 0)) await onResourcesUpdated?.();
+      } else if (allErrors.length === 0) {
         setUpdateState('validating', 'Validating synced resources…');
         await allowUpdateStatePaint();
         setUpdateState('installed', 'Resources installed and indexed.');
@@ -721,9 +743,14 @@ import { onMount, onDestroy, untrack } from 'svelte';
     void referenceInventory.refreshLocal();
 
     void startFirstReferenceStatusCheck();
-    // Marker packs are checked once shortly after launch so the sidebar card is truthful without a click.
+    // Outside manual mode, marker packs are checked once shortly after launch so the card is truthful without a click.
+    // Manual mode only reads which packs are installed.
     if (runtimeAvailable) {
-      packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
+      if (autoCheckTiming() === 'launch') {
+        packUpdateTimer = setTimeout(() => { packUpdateTimer = null; void packUpdateStore.run(); }, 4000);
+      } else {
+        void packUpdateStore.refreshInstalled();
+      }
     }
 
     window.addEventListener('online', handleReferenceNetworkOnline);
@@ -891,11 +918,15 @@ import { onMount, onDestroy, untrack } from 'svelte';
         force,
         assetId === 'tier2_variant_locus' ? (selectedSample?.id ?? undefined) : undefined,
       );
+      const stopped = (result.cancelled?.length ?? 0) > 0;
+      if (stopped) stopRequests += 1;
       if (result.errors?.length) {
         syncErrors = { ...syncErrors, [assetId]: result.errors.join('\n') };
         failureMessage = `${assetId} failed validation or import. The previous local resource remains available.`;
         failureRetry = { kind: 'asset', assetId, force };
         setUpdateState('error', failureMessage, failureRetry);
+      } else if (stopped) {
+        setUpdateState('ready', 'Stopped. Partly saved files are kept and will resume.');
       } else {
         for (const syncedAssetId of result.assets_synced) {
           markAssetCurrent(syncedAssetId);
@@ -1123,9 +1154,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
     databaseNotice = '';
     beginPlan('update', items.map((item) => item.asset_id));
     let failed = false;
+    const stopsBefore = stopRequests;
     try {
       for (const item of items) {
-        if (!await handleSyncAsset(item.asset_id, forceRedownload, false)) failed = true;
+        const done = await handleSyncAsset(item.asset_id, true, false);
+        if (stopRequests !== stopsBefore) break;
+        if (!done) failed = true;
       }
     } finally {
       updatingAllOutdated = false;
@@ -1155,7 +1189,6 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let importingAny = $derived(Object.values(syncingAsset).some(Boolean) || syncingAll);
 
   // ---- Automatic upkeep: download what is missing and update what is outdated, quietly, with backoff ----
-  let referenceMode = $state<ReferenceUpdateMode>(getReferenceUpdateMode());
   let modeNoticeVisible = $state(shouldShowModeNotice());
   let removedAssets = $state<Set<string>>(loadRemovedAssets());
   let autoRunning = $state(false);
@@ -1164,6 +1197,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
   let autoTick = $state(0);
   let autoTimer: ReturnType<typeof setTimeout> | null = null;
   const autoHandledAt: Record<string, number> = {};
+  /** Counts Stop and Cancel presses, so a run of several files ends with the one that was stopped. */
+  let stopRequests = 0;
 
   let missingPrimaryIds = $derived.by(() => {
     const ids: string[] = [];
@@ -1173,6 +1208,14 @@ import { onMount, onDestroy, untrack } from 'svelte';
     }
     return ids;
   });
+
+  /** Downloaded files still waiting for their import. Automatic upkeep finishes them without downloading again. */
+  let pendingImportIds = $derived(
+    (offlineStatus?.tiers ?? [])
+      .flatMap((tier) => tier.assets)
+      .filter((asset) => asset.import_pending && !syncErrors[asset.asset_id])
+      .map((asset) => asset.asset_id),
+  );
 
   /** One plain line saying what the automatic upkeep is doing or will do. */
   let autoNote = $derived(
@@ -1193,17 +1236,13 @@ import { onMount, onDestroy, untrack } from 'svelte';
     autoFailures = 0;
     autoRetryNotBefore = 0;
     autoTick += 1;
+    rescheduleReferenceStatusCheck();
   }
 
   function setCheckTiming(timing: ReferenceCheckTiming): void {
     referenceCheckTiming = timing;
     setReferenceCheckTiming(timing);
-    if (timing === 'manual') {
-      if (referenceStatusTimer) clearTimeout(referenceStatusTimer);
-      referenceStatusTimer = null;
-    } else {
-      scheduleReferenceStatusCheck(Math.max(60_000, lastReferenceStatusCheckAt + REFERENCE_STATUS_INTERVAL_MS - Date.now()));
-    }
+    rescheduleReferenceStatusCheck();
   }
 
   function dismissUpdateModeNotice(): void {
@@ -1216,10 +1255,18 @@ import { onMount, onDestroy, untrack } from 'svelte';
     beginPlan(download.length > 0 ? 'download' : 'update', [...download, ...update]);
     let failed = false;
     let anySucceeded = false;
+    const stopsBefore = stopRequests;
     try {
       for (const id of [...download, ...update]) {
         autoHandledAt[id] = Date.now();
-        if (await handleSyncAsset(id, false, false, true)) anySucceeded = true;
+        // Only an update may replace an installed file; a missing one is fetched without force.
+        const done = await handleSyncAsset(id, update.includes(id), false, true);
+        if (stopRequests !== stopsBefore) {
+          // The person stopped it: the rest must not start again on its own right away.
+          for (const rest of [...download, ...update]) autoHandledAt[rest] = Date.now();
+          break;
+        }
+        if (done) anySucceeded = true;
         else failed = true;
       }
     } finally {
@@ -1240,7 +1287,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       runtimeAvailable,
       busy: autoRunning || isCheckingStatus || syncingAll || updatingAllOutdated || importingAny || sweepRunning,
       statusFresh: offlineStatusFresh,
-      missing: missingPrimaryIds,
+      missing: [...missingPrimaryIds, ...pendingImportIds],
       outdated: pendingUpdates.filter((item) => item.asset_id !== 'liftover_chain').map((item) => item.asset_id),
       removedByUser: removedAssets,
       recentlyHandled: autoHandledAt,
@@ -1266,6 +1313,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
 
   /** Stop active and queued downloads; partly saved files are kept and resume later. An import keeps running. */
   async function handleCancelDownloads() {
+    stopRequests += 1;
     try {
       await cancelOfflineDownloads();
       databaseNotice = 'Stopping the downloads. Partly saved files are kept and will resume.';
@@ -1276,6 +1324,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
   }
 
   async function handleCancelImport() {
+    stopRequests += 1;
     try {
       await cancelOfflineImport();
     } catch (err) {
@@ -1324,6 +1373,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       syncing,
       queued: !syncing && (stage === 'queued' || stage === 'downloaded' || (stage === null && planQueued(assetId))),
       phase: syncPhase[assetId]?.phase ?? null,
+      phaseMessage: syncPhase[assetId]?.message ?? null,
       stage: stage === 'checking' && syncing ? 'checking' : stage,
       cancelled: cancelled && !syncing,
       retry: stage === 'retrying' && stored
@@ -1441,9 +1491,12 @@ import { onMount, onDestroy, untrack } from 'svelte';
     const ownsPlan = activityPlan === null;
     if (ownsPlan) beginPlan(kind, assetIds);
     let failed = false;
+    const stopsBefore = stopRequests;
     try {
       for (const id of assetIds) {
-        if (!await handleSyncAsset(id, force, false)) failed = true;
+        const done = await handleSyncAsset(id, force, false);
+        if (stopRequests !== stopsBefore) break;
+        if (!done) failed = true;
       }
     } finally {
       if (ownsPlan) endPlan();
@@ -1502,6 +1555,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       confirmDeleteDatabase(row);
     } else if (actionId === 'update') {
       void runDatabaseAssets('update', row.assetsToUpdate, true);
+    } else if (actionId === 'redownload') {
+      void runDatabaseAssets('update', row.assetsToRedownload, true);
     } else if (row.assetsToFetch.length > 0) {
       void runDatabaseAssets('download', row.assetsToFetch, false);
     } else if (row.assetsToUpdate.length > 0) {
@@ -1538,6 +1593,10 @@ import { onMount, onDestroy, untrack } from 'svelte';
     settingsSection = section;
     settingsOpen = true;
   }
+  const dataSectionOpen = $derived(settingsOpen && settingsSection === 'data');
+  $effect(() => {
+    if (dataSectionOpen) untrack(() => void refreshReferenceDetails());
+  });
   // Surface blockers that affect report quality (assembly, missing or outdated catalogs)
   // on the footer button so the sidebar stays quiet while Settings holds the details.
   let settingsNeedsAttention = $derived(
@@ -1585,7 +1644,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
           type="button"
           class="btn btn-warning btn-sm"
           disabled={!!syncingAsset['liftover_chain'] || bulkBusy || sweepRunning || updatingAllOutdated || !runtimeAvailable}
-          onclick={() => handleSyncAsset('liftover_chain', forceRedownload)}
+          onclick={() => handleSyncAsset('liftover_chain', true)}
         >
           {syncingAsset['liftover_chain'] ? 'Updating…' : 'Update chain'}
         </button>
@@ -1692,7 +1751,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
       <legend>When should the app look for updates?</legend>
       <label class="data-mode-option">
         <input type="radio" name="reference-check-timing" value="launch" checked={referenceCheckTiming === 'launch'} onchange={() => setCheckTiming('launch')} />
-        <span><strong>When the app opens</strong><small>At most once a day. It only asks the sources what is newest.</small></span>
+        <span><strong>When the app opens</strong><small>At most once a day. It only asks the sources what is newest. Manual mode never does this.</small></span>
       </label>
       <label class="data-mode-option">
         <input type="radio" name="reference-check-timing" value="manual" checked={referenceCheckTiming === 'manual'} onchange={() => setCheckTiming('manual')} />
@@ -1875,7 +1934,7 @@ import { onMount, onDestroy, untrack } from 'svelte';
                     class:btn-warning={hasFreshProvenOfflineUpdate(offlineStatusFresh, companion) || forceRedownload}
                     class:btn-secondary={!hasFreshProvenOfflineUpdate(offlineStatusFresh, companion) && !forceRedownload}
                     disabled={cBusy || bulkBusy || isCheckingStatus || !offlineStatus || sweepRunning || updatingAllOutdated || !runtimeAvailable}
-                    onclick={() => handleSyncAsset(c.assetId, forceRedownload)}
+                    onclick={() => handleSyncAsset(c.assetId, forceRedownload || hasFreshProvenOfflineUpdate(offlineStatusFresh, companion))}
                   >
                     {#if cBusy}
                       …

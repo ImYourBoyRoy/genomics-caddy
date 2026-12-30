@@ -5,6 +5,8 @@
 //! returns `portable`. Downloads the signed `GenomicsCaddy-portable-windows.zip`,
 //! verifies the Tauri minisign signature, extracts next to the current exe
 //! (never touching `Data/`), then exits so a helper can swap the running file.
+//! If any file cannot be replaced, the helper restores the previous version,
+//! writes `portable-update-error.txt` beside the exe and shows a message.
 //!
 //! Inputs: GitHub release tag matching the updater `check()` version; pubkey
 //! from `tauri.conf.json`. Outputs: replaced `DNA-Tools.exe` and sibling DLLs.
@@ -225,46 +227,122 @@ fn extract_portable_zip(zip_bytes: &[u8], dest: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Waits for the app to exit, swaps the files and restarts it. A file that cannot be replaced
+/// (another copy still running) leaves the previous version in place and says so.
+/// Arguments: `WaitPid Payload Dest ExeName [quiet]`; `quiet` skips the dialog and the restart.
+/// ASCII only: Windows PowerShell reads a script without a BOM as ANSI.
+#[cfg(windows)]
+const REPLACE_SCRIPT: &str = r#"param($WaitPid, $Payload, $Dest, $ExeName, $Mode)
+$ErrorActionPreference = 'Stop'
+while (Get-Process -Id $WaitPid -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 1 }
+$work = Split-Path $Payload -Parent
+$backup = Join-Path $work 'backup'
+$errorFile = Join-Path $Dest 'portable-update-error.txt'
+$replaced = @()
+$failure = $null
+$keepWork = $false
+# Names relative to the payload, built from item names so short (8.3) temp paths cannot skew them.
+function Get-PayloadFiles($Folder, $Prefix) {
+  foreach ($item in Get-ChildItem -LiteralPath $Folder -Force) {
+    if ($Prefix -eq '' -and $item.Name -eq 'Data') { continue }
+    if ($item.PSIsContainer) { Get-PayloadFiles $item.FullName "$Prefix$($item.Name)\" }
+    else { "$Prefix$($item.Name)" }
+  }
+}
+try {
+  $files = @(Get-PayloadFiles $Payload '')
+  # Change nothing while any file is still held open, for example by a second window.
+  foreach ($relative in $files) {
+    $target = Join-Path $Dest $relative
+    if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { continue }
+    $item = Get-Item -LiteralPath $target -Force
+    if ($item.IsReadOnly) { $item.IsReadOnly = $false }
+    for ($attempt = 1; ; $attempt++) {
+      try { [IO.File]::Open($target, 'Open', 'ReadWrite', 'None').Close(); break }
+      catch { if ($attempt -ge 15) { throw }; Start-Sleep -Seconds 1 }
+    }
+  }
+  foreach ($relative in $files) {
+    $target = Join-Path $Dest $relative
+    $saved = Join-Path $backup $relative
+    if (Test-Path -LiteralPath $target -PathType Leaf) {
+      [void][IO.Directory]::CreateDirectory((Split-Path $saved -Parent))
+      Copy-Item -LiteralPath $target -Destination $saved -Force
+    }
+    $replaced += $relative
+    [void][IO.Directory]::CreateDirectory((Split-Path $target -Parent))
+    Copy-Item -LiteralPath (Join-Path $Payload $relative) -Destination $target -Force
+  }
+} catch {
+  $failure = $_.Exception.Message
+  foreach ($relative in $replaced) {
+    $target = Join-Path $Dest $relative
+    $saved = Join-Path $backup $relative
+    try {
+      if (Test-Path -LiteralPath $saved) { Copy-Item -LiteralPath $saved -Destination $target -Force }
+      elseif (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
+    } catch {
+      # A file that was never overwritten is still fine; otherwise keep the backup.
+      if (-not (Test-Path -LiteralPath $saved) -or
+          (Get-FileHash -LiteralPath $saved).Hash -ne (Get-FileHash -LiteralPath $target).Hash) {
+        $keepWork = $true
+      }
+    }
+  }
+}
+if ($failure) {
+  $message = "Genomics Caddy was not updated. Close every other Genomics Caddy window, then update again.`r`n`r`n$failure"
+  if ($keepWork) { $message += "`r`n`r`nSome files could not be put back. Copies of them are in $backup" }
+  try { Set-Content -LiteralPath $errorFile -Value $message } catch { }
+} else {
+  Remove-Item -LiteralPath $errorFile -Force -ErrorAction SilentlyContinue
+}
+if ($Mode -ne 'quiet') {
+  if ($failure) {
+    try {
+      Add-Type -AssemblyName System.Windows.Forms
+      [void][System.Windows.Forms.MessageBox]::Show($message, 'Genomics Caddy', 'OK', 'Warning', 'Button1', 'DefaultDesktopOnly')
+    } catch { }
+  }
+  try { Start-Process -FilePath (Join-Path $Dest $ExeName) -WorkingDirectory $Dest } catch { }
+}
+if (-not $keepWork) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
+if ($failure) { exit 1 }
+"#;
+
+/// Writes the helper beside `payload` and returns the command that runs it.
+#[cfg(windows)]
+fn replace_command(
+    wait_pid: u32,
+    payload: &Path,
+    dest: &Path,
+    exe_name: &str,
+) -> Result<std::process::Command, String> {
+    let work = payload
+        .parent()
+        .ok_or_else(|| "portable update staging is missing".to_string())?;
+    let script = work.join("apply.ps1");
+    fs::write(&script, REPLACE_SCRIPT).map_err(|error| format!("update helper: {error}"))?;
+    let mut command = std::process::Command::new("powershell.exe");
+    command
+        .args(["-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File"])
+        .arg(&script)
+        .arg(wait_pid.to_string())
+        .arg(payload)
+        .arg(dest)
+        .arg(exe_name);
+    Ok(command)
+}
+
 #[cfg(windows)]
 fn spawn_replacer(payload: &Path, dest: &Path, exe_name: &str) -> Result<(), String> {
     use std::os::windows::process::CommandExt;
-    use std::process::Command;
 
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     const DETACHED_PROCESS: u32 = 0x0000_0008;
     const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
 
-    let work = payload
-        .parent()
-        .ok_or_else(|| "portable update staging is missing".to_string())?;
-    let script = work.join("apply.ps1");
-    let pid = std::process::id();
-    let script_body = r"param($WaitPid, $Payload, $Dest, $ExeName)
-while (Get-Process -Id $WaitPid -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 1 }
-Get-ChildItem -LiteralPath $Payload -File | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $Dest $_.Name) -Force
-}
-Get-ChildItem -LiteralPath $Payload -Directory | Where-Object { $_.Name -ne 'Data' } | ForEach-Object {
-  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $Dest $_.Name) -Recurse -Force
-}
-Start-Process -FilePath (Join-Path $Dest $ExeName) -WorkingDirectory $Dest
-Remove-Item -LiteralPath (Split-Path $Payload -Parent) -Recurse -Force -ErrorAction SilentlyContinue
-";
-    fs::write(&script, script_body).map_err(|error| format!("update helper: {error}"))?;
-    Command::new("powershell.exe")
-        .args([
-            "-NoProfile",
-            "-WindowStyle",
-            "Hidden",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-File",
-            &script.to_string_lossy(),
-            &pid.to_string(),
-            &payload.to_string_lossy(),
-            &dest.to_string_lossy(),
-            exe_name,
-        ])
+    replace_command(std::process::id(), payload, dest, exe_name)?
         .creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP)
         .spawn()
         .map_err(|error| format!("could not start portable replace helper: {error}"))?;
@@ -438,5 +516,66 @@ mod tests {
         assert_eq!(fs::read(dest.join("DNA-Tools.exe")).unwrap(), b"new-exe");
         assert_eq!(fs::read(dest.join("Data").join("keep-me.txt")).unwrap(), b"user");
         assert!(!dest.join("Data").join(".keep").exists());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn replace_helper_keeps_the_old_install_when_the_exe_is_locked() {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        let root = temp_dir("replace");
+        let dest = root.join("install folder");
+        let payload = root.join("work").join("payload");
+        let stage = || {
+            fs::create_dir_all(payload.join("resources")).unwrap();
+            for name in ["DNA-Tools.exe", "a.dll", "added.dll"] {
+                fs::write(payload.join(name), b"new").unwrap();
+            }
+            fs::write(payload.join("resources").join("icon.png"), b"new").unwrap();
+        };
+        fs::create_dir_all(dest.join("resources")).unwrap();
+        for name in ["DNA-Tools.exe", "a.dll"] {
+            fs::write(dest.join(name), b"old").unwrap();
+        }
+        fs::write(dest.join("resources").join("icon.png"), b"old").unwrap();
+        // No process has this id, so the helper does not wait.
+        let run = || {
+            replace_command(u32::try_from(i32::MAX).unwrap(), &payload, &dest, "DNA-Tools.exe")
+                .expect("command")
+                .arg("quiet")
+                .status()
+                .expect("powershell")
+        };
+
+        stage();
+        // Share mode 0, like a second copy that still holds the exe.
+        let lock = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(dest.join("DNA-Tools.exe"))
+            .expect("lock");
+        assert!(!run().success());
+        drop(lock);
+        for name in ["DNA-Tools.exe", "a.dll"] {
+            assert_eq!(fs::read(dest.join(name)).unwrap(), b"old", "{name}");
+        }
+        assert!(!dest.join("added.dll").exists());
+        assert!(dest.join("portable-update-error.txt").is_file());
+
+        stage();
+        assert!(run().success());
+        assert_eq!(fs::read(dest.join("DNA-Tools.exe")).unwrap(), b"new");
+        assert_eq!(fs::read(dest.join("resources").join("icon.png")).unwrap(), b"new");
+        assert!(!dest.join("resources").join("resources").exists());
+        assert!(!dest.join("portable-update-error.txt").exists());
+
+        // A copy that fails part way (a file sits where a folder is needed) is rolled back.
+        stage();
+        fs::write(payload.join("resources").join("icon.png"), b"newer").unwrap();
+        fs::create_dir_all(payload.join("zz")).unwrap();
+        fs::write(payload.join("zz").join("late.txt"), b"newer").unwrap();
+        fs::write(dest.join("zz"), b"blocker").unwrap();
+        assert!(!run().success());
+        assert_eq!(fs::read(dest.join("resources").join("icon.png")).unwrap(), b"new");
     }
 }

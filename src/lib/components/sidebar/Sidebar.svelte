@@ -145,6 +145,8 @@ import { onMount, onDestroy, untrack } from 'svelte';
       showDatabases: () => void;
       /** The one-button steps on the Databases page and in the setup guide. */
       runGuideAction: (id: GuideActionId) => void;
+      /** Index the files that are downloaded but not yet indexed. */
+      indexDownloaded: () => void;
       /** One database's own button (download, update, try again, delete, stop). */
       runDatabaseAction: (rowId: string, actionId: RowAction['id']) => void;
       setUpdateMode: (mode: ReferenceUpdateMode) => void;

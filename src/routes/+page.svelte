@@ -383,6 +383,8 @@
     const summary = summarizeStorage(await getOfflineStorageReport());
     if (request === storageSummaryRequest) storageSummary = summary; // null when the command is unavailable: no banner
   }
+  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
+  let referenceCatalog = $derived(referenceInventory.catalog);
   // Refresh when the welcome screen shows, after a run ends (sync flag falls), and when a file's state changes (not on
   // every progress tick).
   const catalogFileStates = $derived(referenceCatalog.catalogs.map((entry) => entry.state).join());
@@ -393,8 +395,6 @@
   });
   // --- end storageSummary ---
 
-  // The welcome card, the report strip and the sidebar all render the ONE catalog model (referenceInventory.catalog).
-  let referenceCatalog = $derived(referenceInventory.catalog);
   // The sidebar owns every download; it publishes one view that the setup guide and the Databases page share.
   let databasesView = $state.raw<DatabasesView | null>(null);
   let sidebarApi = $state<{

@@ -50,6 +50,11 @@ jobs:
         if: runner.os != 'Windows'
         run: cargo test --manifest-path src-tauri/Cargo.toml --lib offline::download::tests
 
+      - name: Run library location tests (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          cargo test --manifest-path src-tauri/Cargo.toml --lib library::
+
       - name: Run downloader contract tests (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

@@ -4,9 +4,9 @@ Inventory of **non-gitignored** toolkit files (git-tracked plus local
 untracked files that are not ignored). Local-only paths are omitted:
 `MEMORY.md`, raw DNA, reports, `.env`, `App/`, `builds/`, and other gitignored data.
 
-- Files: **1114**
-- Total size: **39.8 MB** (41,698,238 bytes)
-- Text lines (non-binary): **479,472**
+- Files: **1116**
+- Total size: **39.8 MB** (41,710,277 bytes)
+- Text lines (non-binary): **479,707**
 - Directories: **87**
 
 Sizes are on-disk bytes. Line counts are newline-based. Binary icons show `—`.
@@ -14,12 +14,12 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 ## Directories
 
-- [`(repository root)`](#repository-root) — 21 files, 475.8 KB
+- [`(repository root)`](#repository-root) — 21 files, 477.8 KB
 - [`.cursor/skills/connections-vector-providers`](#.cursor-skills-connections-vector-providers) — 2 files, 7.2 KB
 - [`.cursor/skills/linux-portable-ui-refresh`](#.cursor-skills-linux-portable-ui-refresh) — 1 files, 4.1 KB
 - [`.cursor/skills/tauri-ui-visual-capture`](#.cursor-skills-tauri-ui-visual-capture) — 1 files, 2.9 KB
 - [`.cursor/skills/vector-research-sweep-qa`](#.cursor-skills-vector-research-sweep-qa) — 1 files, 5.3 KB
-- [`.github/workflows`](#.github-workflows) — 3 files, 13.2 KB
+- [`.github/workflows`](#.github-workflows) — 3 files, 13.9 KB
 - [`.vscode`](#.vscode) — 2 files, 168 B
 - [`docker`](#docker) — 4 files, 5.9 KB
 - [`docs`](#docs) — 3 files, 17.9 KB
@@ -29,15 +29,15 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`docs/images`](#docs-images) — 10 files, 1.6 MB
 - [`docs/mcp`](#docs-mcp) — 1 files, 5.5 KB
 - [`docs/superpowers/specs`](#docs-superpowers-specs) — 14 files, 1.9 MB
-- [`docs/usage`](#docs-usage) — 1 files, 36.9 KB
+- [`docs/usage`](#docs-usage) — 1 files, 37.1 KB
 - [`reference_files`](#reference_files) — 3 files, 7.4 MB
 - [`research`](#research) — 2 files, 11.2 KB
 - [`research/evidence`](#research-evidence) — 5 files, 2.4 MB
-- [`scripts`](#scripts) — 63 files, 710.5 KB
+- [`scripts`](#scripts) — 64 files, 713.8 KB
 - [`scripts/lib`](#scripts-lib) — 11 files, 53.6 KB
 - [`scripts/remote_build`](#scripts-remote_build) — 17 files, 88.5 KB
 - [`src`](#src) — 1 files, 817 B
-- [`src-tauri`](#src-tauri) — 5 files, 5.3 KB
+- [`src-tauri`](#src-tauri) — 6 files, 5.4 KB
 - [`src-tauri/App/Data/marker-packs`](#src-tauri-app-data-marker-packs) — 58 files, 5.8 MB
 - [`src-tauri/capabilities`](#src-tauri-capabilities) — 1 files, 284 B
 - [`src-tauri/dev-bins`](#src-tauri-dev-bins) — 1 files, 800 B
@@ -85,7 +85,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 - [`src/lib/components/samples`](#src-lib-components-samples) — 3 files, 14.8 KB
 - [`src/lib/components/search`](#src-lib-components-search) — 3 files, 26.8 KB
 - [`src/lib/components/settings`](#src-lib-components-settings) — 8 files, 66.2 KB
-- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 248.0 KB
+- [`src/lib/components/sidebar`](#src-lib-components-sidebar) — 20 files, 248.1 KB
 - [`src/lib/constants`](#src-lib-constants) — 3 files, 2.6 KB
 - [`src/lib/dev`](#src-lib-dev) — 4 files, 39.1 KB
 - [`src/lib/marker-packs`](#src-lib-marker-packs) — 58 files, 5.8 MB
@@ -110,9 +110,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `.gitattributes` | 143 B | 2 | Tracked file `.gitattributes`. |
 | `.gitignore` | 2.2 KB | 113 | Ignore rules for DNA, reports, builds, env, and local memory. |
 | `.npmrc` | 92 B | 3 | pnpm peer-dependency compatibility settings for SvelteKit 3. |
-| `AGENTS.md` | 113.2 KB | 1,178 | Repo-local agent rules: packs, privacy, and validation gates. |
-| `ARCHITECTURE.md` | 134.5 KB | 1,652 | Non-gitignored file map with sizes, line counts, and one-line roles. |
-| `CHANGELOG.md` | 95.4 KB | 250 | Tracked file `CHANGELOG.md`. |
+| `AGENTS.md` | 113.9 KB | 1,186 | Repo-local agent rules: packs, privacy, and validation gates. |
+| `ARCHITECTURE.md` | 134.8 KB | 1,654 | Non-gitignored file map with sizes, line counts, and one-line roles. |
+| `CHANGELOG.md` | 96.2 KB | 263 | Tracked file `CHANGELOG.md`. |
 | `CITATION.cff` | 1.1 KB | 37 | Citation File Format 1.2 so GitHub shows Cite this repository. |
 | `CLAUDE.md` | 2.4 KB | 55 | Tracked file `CLAUDE.md`. |
 | `compile_instructions.md` | 3.1 KB | 97 | Tracked file `compile_instructions.md`. |
@@ -121,7 +121,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `paths.md` | 9.7 KB | 168 | Internal research-agent pathway map. |
 | `plan.md` | 1.2 KB | 19 | Legacy enhancement checklist kept in the tree. |
 | `pnpm-workspace.yaml` | 832 B | 23 | pnpm workspace definition. |
-| `README.md` | 5.1 KB | 105 | GitHub-facing product page, kept short: screenshots, install, getting started, privacy. |
+| `README.md` | 5.2 KB | 105 | GitHub-facing product page, kept short: screenshots, install, getting started, privacy. |
 | `TASKS.md` | 86.7 KB | 1,058 | Tracked file `TASKS.md`. |
 | `tsconfig.json` | 754 B | 21 | TypeScript compiler options for the Svelte app. |
 | `vite.config.js` | 3.3 KB | 105 | Vite bundler config for the Tauri webview. |
@@ -157,9 +157,9 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `ci.yml` | 3.8 KB | 143 | PR and master Validate workflow, including updater-config audit. |
+| `ci.yml` | 4.0 KB | 147 | PR and master Validate workflow, including updater-config audit. |
 | `publish-packs.yml` | 2.8 KB | 74 | GitHub Actions workflow. |
-| `release.yml` | 6.6 KB | 188 | Tag publish: signed installers and latest.json for in-app updates. |
+| `release.yml` | 7.2 KB | 200 | Tag publish: signed installers and latest.json for in-app updates. |
 
 ## `.vscode`
 
@@ -247,7 +247,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 
 | File | Size | Lines | Role |
 | --- | ---: | ---: | --- |
-| `README.md` | 36.9 KB | 592 | How to import DNA, read reports, and share exports. |
+| `README.md` | 37.1 KB | 597 | How to import DNA, read reports, and share exports. |
 
 ## `reference_files`
 
@@ -293,7 +293,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `audit_resource_quality.mjs` | 39.2 KB | 750 | Audit curated marker and support resources for evidence, claim-boundary, callability, actionability, and source-registry coverage. |
 | `audit_tauri_report.mjs` | 44.1 KB | 949 | Exercise the running Tauri desktop report through its local UI bridge. |
 | `audit_tauri_update_flow.mjs` | 10.1 KB | 305 | Exercise the desktop Tauri update path against a disposable fixture. |
-| `audit_updater_config.mjs` | 5.6 KB | 121 | Static audit of signed updater pubkey, endpoints, and release wiring. |
+| `audit_updater_config.mjs` | 5.8 KB | 124 | Static audit of signed updater pubkey, endpoints, and release wiring. |
 | `backfill_allele_sets.py` | 23.3 KB | 508 | Backfill forward-strand allele sets for curated SNP markers from NCBI dbSNP. |
 | `benchmark_build.ps1` | 5.2 KB | 168 | Time Genomics Caddy build-cache purge and/or full production rebuild on Windows. |
 | `benchmark_build.sh` | 5.3 KB | 210 | Time Genomics Caddy build-cache purge and/or full production rebuild on Linux/macOS. |
@@ -306,17 +306,18 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `capture_readme_screenshots.mjs` | 6.6 KB | 192 | Capture README gallery frames (dark + light) and a looping WebP. |
 | `clean_deep.mjs` | 4.8 KB | 125 | Remove project-local, rebuildable frontend and Tauri artifacts. |
 | `content_quality_metrics.mjs` | 31.9 KB | 766 | Privacy-safe content-quality metrics for curated genomic resources. |
-| `generate_architecture.py` | 21.3 KB | 485 | Regenerate ARCHITECTURE.md from the non-gitignored tree. |
+| `generate_architecture.py` | 21.4 KB | 486 | Regenerate ARCHITECTURE.md from the non-gitignored tree. |
 | `generate_synthetic_demo_fixture.mjs` | 4.5 KB | 123 | Build a parser-valid AncestryDNA-format fixture from curated pack rsIDs so docs screenshots can use a genome that is not a real person. |
 | `Inspect-GenomicsRefs.ps1` | 20.2 KB | 664 | requires -Version 7.0. |
 | `install_linux_desktop.sh` | 4.8 KB | 173 | Install FreeDesktop .desktop entry + hicolor icons so Genomics Caddy shows the DNA logo in the GNOME/Ubuntu dock (Wayland) instead of a generic gear. |
 | `load_env.py` | 1.3 KB | 43 | Load key=value pairs from a `.env` file without third-party dependencies. |
 | `migrate_data_to_app.ps1` | 1.4 KB | 42 | One-time copy from legacy ./data to ./App/Data (does not delete source unless -Move). |
-| `package_macos_folder_dmg.sh` | 7.9 KB | 270 | Rebuild the macOS DMG as a folder containing Genomics Caddy.app plus an empty Data/ directory (USB-clean layout). |
+| `package_macos_folder_dmg.sh` | 8.3 KB | 277 | Rebuild the macOS DMG as the usual drag-to-install window: Genomics Caddy.app beside a link to /Applications. |
 | `package_macos_folder_dmg.test.ts` | 721 B | 15 | Tests for `package_macos_folder_dmg`. |
 | `package_windows_portable.mjs` | 8.7 KB | 255 | Build a USB-clean Windows zip (exe + Data/.keep) for GitHub. |
 | `package_windows_portable.test.ts` | 977 B | 23 | Tests for `package_windows_portable`. |
 | `pnpm_unlocked.mjs` | 3.4 KB | 105 | Resolve pnpm dependencies without retaining a project lockfile. |
+| `prepare_apple_signing.sh` | 2.5 KB | 58 | On a macOS release runner, load the Developer ID certificate into a temporary keychain and export what Tauri and the DMG script need to sign and notarize. |
 | `print_agent_ui_endpoint.mjs` | 1.4 KB | 41 | Print the live 127.0.0.1 agent-UI URL from the runtime endpoint file. |
 | `purge_and_build.ps1` | 8.7 KB | 281 | Purges frontend/Rust *build caches* only, then compiles a production Tauri release. |
 | `purge_and_build.sh` | 6.1 KB | 209 | Purges frontend/Rust *build caches* only, then compiles a production Tauri release. |
@@ -369,7 +370,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `collect.py` | 7.4 KB | 227 | Artifact download helpers. |
 | `lint.py` | 10.0 KB | 282 | Lint runner for remote build pipelines. |
 | `linux.py` | 5.5 KB | 145 | Linux x86_64 build phase. |
-| `macos.py` | 7.1 KB | 189 | macOS Universal (arm64 + x86_64) build phase. |
+| `macos.py` | 7.0 KB | 189 | macOS Universal (arm64 + x86_64) build phase. |
 | `rusttests.py` | 1.8 KB | 46 | Run the Rust unit tests on the Ubuntu builder. |
 | `sign_env.py` | 1.4 KB | 38 | Stdin-only updater signing env for remote DNA builds. |
 | `sync.py` | 11.8 KB | 316 | Source packaging and upload helpers. |
@@ -395,6 +396,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `Cargo.toml` | 3.0 KB | 83 | Rust crate manifest, edition, dependencies, and production custom-protocol feature. |
 | `desktop.template` | 180 B | 10 | Linux .desktop template for packaged builds. |
 | `tauri.conf.json` | 1.9 KB | 66 | Tauri window, CSP, bundle, updater pubkey, and identifier config. |
+| `tauri.macos.conf.json` | 111 B | 4 | macOS override: the Glass Providence bundle ID. |
 
 ## `src-tauri/App/Data/marker-packs`
 
@@ -604,7 +606,7 @@ Use `docs/` for how to run the app. Regenerate with `python3 ./scripts/generate_
 | `gene_screen.rs` | 42.8 KB | 878 | Per-gene "rare syndrome" screen for genes the marker packs flag as clinically important but that an ordinary SNP file rarely covers (for example SYNGAP1, SCN2A, CHD8, BRCA1, TSC2). |
 | `inference_host.rs` | 21.3 KB | 635 | Dynamic inference-host and Ollama model capability discovery. |
 | `lib.rs` | 107.9 KB | 2,786 | Tauri library entry point and command handler declarations. |
-| `library.rs` | 32.2 KB | 911 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
+| `library.rs` | 37.6 KB | 1,029 | Resolve, display, and relocate the personal Genomics Caddy library folder. |
 | `liftover.rs` | 15.8 KB | 435 | Memory-efficient coordinate liftover (GRCh37 → GRCh38) using UCSC chain files. |
 | `main.rs` | 3.1 KB | 84 | Entry point for the Tauri app. |
 | `mcp.rs` | 84.3 KB | 2,001 | Model Context Protocol (MCP) server implementation for genomic database interaction. |

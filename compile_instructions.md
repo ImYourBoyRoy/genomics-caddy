@@ -42,7 +42,7 @@ node ./scripts/package_windows_portable.mjs
 node ./scripts/package_windows_portable.mjs --self-test
 ```
 
-macOS folder DMG (`.app` + empty `Data/`):
+macOS DMG (the app and an Applications link):
 
 ```bash
 bash ./scripts/package_macos_folder_dmg.sh

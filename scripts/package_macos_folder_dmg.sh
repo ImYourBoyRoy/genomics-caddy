@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # ./scripts/package_macos_folder_dmg.sh
-# Purpose: Rebuild the macOS DMG as a folder containing Genomics Caddy.app
-#          plus an empty Data/ directory (USB-clean layout).
+# Purpose: Rebuild the macOS DMG as the usual drag-to-install window: Genomics
+#          Caddy.app beside a link to /Applications. No Data/ folder: the app keeps
+#          its library in ~/Library/Application Support/Genomics Caddy/Data.
 # How to run: bash ./scripts/package_macos_folder_dmg.sh
 # Optional args: [--self-test|--print-app-path] [APP_PATH [DMG_OUT_PATH]]
 # Inputs: the bundled .app, or Genomics Caddy.app.tar.gz after Tauri cleans
@@ -255,8 +256,7 @@ mkdir -p "$(dirname "$DMG_OUT")"
 STAGING="$(mktemp -d "${TMPDIR:-/tmp}/genomics-caddy-dmg.XXXXXX")"
 
 cp -R "$APP_PATH" "$STAGING/$APP_NAME"
-mkdir -p "$STAGING/Data"
-touch "$STAGING/Data/.keep"
+ln -s /Applications "$STAGING/Applications"
 
 rm -f "$DMG_OUT"
 hdiutil create \
@@ -266,5 +266,12 @@ hdiutil create \
   -format UDZO \
   "$DMG_OUT"
 
-echo "Wrote folder DMG $DMG_OUT"
+echo "Wrote DMG $DMG_OUT"
+# Tauri has already signed and notarized the .app; the rebuilt disk image needs its own.
+if [[ -n "${APPLE_SIGNING_IDENTITY:-}" ]]; then
+  codesign --force --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$DMG_OUT"
+  xcrun notarytool submit "$DMG_OUT" --key "$APPLE_API_KEY_PATH" \
+    --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER" --wait
+  xcrun stapler staple "$DMG_OUT"
+fi
 bash "$ROOT/scripts/sign_updater_artifact.sh" "$DMG_OUT"

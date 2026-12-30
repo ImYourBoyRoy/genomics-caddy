@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Changed
+
+- **macOS: your library now lives in `~/Library/Application Support/Genomics Caddy/Data`**, and the download is the usual drag-to-Applications window without a `Data` folder. A library that an earlier version put next to the app stays where it is and keeps working.
+- **macOS: the app's bundle ID is now `com.glassprovidence.labs.genomicscaddy`.** Interface preferences such as the theme reset once; profiles and databases are not affected.
+- **Settings → General → Library folder → "Use this folder"** can now open a library you already have, not only an empty folder.
+
+### Fixed
+
+- macOS: the app stopped at startup with "unable to open database file" when it was run from the download window or from a folder before being moved.
+- "Move library" no longer copies over a library already in the chosen folder.
+
 ## 0.2.17 — 2026-12-28
 
 ### Added

@@ -78,10 +78,10 @@
     const dest = await selectDirectory();
     if (!dest) return;
     dialogStore.choice(
-      `Use this folder for genomes and downloads?\n${dest}\n\nMove copies this library, then removes it from the old folder. Use empty folder leaves the old files where they are. Cancel keeps the current folder.`,
+      `Use this folder for genomes and downloads?\n${dest}\n\nMove copies this library into an empty folder, then removes it from the old one. Use this folder opens the library already there, or starts a new one, and leaves the old files where they are. Cancel keeps the current folder.`,
       [
         { id: 'move', label: 'Move library', variant: 'accent' },
-        { id: 'use', label: 'Use empty folder', variant: 'secondary' },
+        { id: 'use', label: 'Use this folder', variant: 'secondary' },
       ],
       (id) => {
         if (id !== 'move' && id !== 'use') return;

@@ -89,6 +89,18 @@ jobs:
             exit 1
           fi
 
+      - name: Prepare Apple signing
+        if: matrix.platform == 'macos-latest'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_SIGNING_IDENTITY_NAME: "Developer ID Application: Glass Providence LLC (A9U25S7QS4)"
+        run: bash ./scripts/prepare_apple_signing.sh
+
       - name: Build and publish Tauri app
         uses: tauri-apps/tauri-action@v1
         env:

@@ -19,7 +19,7 @@ describe('LibraryPanel sidebar control', () => {
     expect(source).toContain('handleChange');
     expect(source).toContain('dialogStore.choice');
     expect(source).toContain('Move library');
-    expect(source).toContain('Use empty folder');
+    expect(source).toContain('Use this folder');
     expect(source).toContain('setLibraryDir(dest, id)');
     expect(source).not.toContain("Cancel starts fresh");
     expect(styles).toContain('grid-template-columns: repeat(2, minmax(0, 1fr));');

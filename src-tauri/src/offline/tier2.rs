@@ -14,6 +14,15 @@ fn variant_key(assembly: &str, chrom: &str, pos: i64, a1: &str, a2: &str) -> Str
 
 /// Build/rebuild `variant_locus` inside an already-opened **sample** database.
 pub fn build_variant_locus_for_sample(conn: &Connection, sample_id: i64) -> Result<u64, String> {
+    build_variant_locus_for_sample_with_progress(conn, sample_id, &|_, _| {})
+}
+
+/// The same build, reporting `(rows done, rows total)` as it goes.
+pub fn build_variant_locus_for_sample_with_progress(
+    conn: &Connection,
+    sample_id: i64,
+    progress: &dyn Fn(u64, u64),
+) -> Result<u64, String> {
     // Guard: registry DB has no genotypes table after the per-sample split.
     let has_genotypes: bool = conn
         .query_row(
@@ -28,7 +37,19 @@ pub fn build_variant_locus_for_sample(conn: &Connection, sample_id: i64) -> Resu
         ));
     }
 
-    conn.execute(
+    let total: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM genotypes
+             WHERE sample_id = ? AND position_grch38 IS NOT NULL AND position_grch38 > 0",
+            params![sample_id],
+            |row| row.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    let total = total.max(0) as u64;
+    progress(0, total);
+
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    tx.execute(
         "DELETE FROM variant_locus WHERE sample_id = ?",
         params![sample_id],
     )
@@ -54,7 +75,13 @@ pub fn build_variant_locus_for_sample(conn: &Connection, sample_id: i64) -> Resu
         })
         .map_err(|e| e.to_string())?;
 
-    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    let mut insert = tx
+        .prepare(
+            "INSERT OR REPLACE INTO variant_locus
+             (variant_key, assembly, chrom, pos, ref_allele, alt_allele, rsid, sample_id, source)
+             VALUES (?, 'GRCh38', ?, ?, ?, ?, ?, ?, 'genotype')",
+        )
+        .map_err(|e| e.to_string())?;
     let mut count = 0u64;
 
     for row in rows {
@@ -64,17 +91,18 @@ pub fn build_variant_locus_for_sample(conn: &Connection, sample_id: i64) -> Resu
         };
         let rsid = normalize_rsid(&rsid_raw).unwrap_or(rsid_raw);
         let key = variant_key("GRCh38", &chrom, pos, &a1, &a2);
-        tx.execute(
-            "INSERT OR REPLACE INTO variant_locus
-             (variant_key, assembly, chrom, pos, ref_allele, alt_allele, rsid, sample_id, source)
-             VALUES (?, 'GRCh38', ?, ?, ?, ?, ?, ?, 'genotype')",
-            params![key, chrom, pos, a1, a2, rsid, sample_id],
-        )
-        .map_err(|e| e.to_string())?;
+        insert
+            .execute(params![key, chrom, pos, a1, a2, rsid, sample_id])
+            .map_err(|e| e.to_string())?;
         count += 1;
+        if count.is_multiple_of(50_000) {
+            progress(count, total);
+        }
     }
 
+    drop(insert);
     tx.commit().map_err(|e| e.to_string())?;
+    progress(count, total);
     Ok(count)
 }
 

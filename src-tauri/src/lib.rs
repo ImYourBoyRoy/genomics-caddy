@@ -105,6 +105,7 @@ use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use tauri::{AppHandle, Emitter, Manager};
 use zip::{ZipWriter, write::SimpleFileOptions};
 
@@ -175,6 +176,42 @@ fn source_file_name(path: &Path) -> String {
         .to_string()
 }
 
+fn emit_import_progress(app: &AppHandle, percentage: u32, status: &str) {
+    app.emit(
+        "import-progress",
+        ProgressPayload {
+            percentage,
+            status: status.to_string(),
+        },
+    )
+    .ok();
+}
+
+/// Profile imports currently writing, so closing the window can ask first.
+static RUNNING_IMPORTS: AtomicUsize = AtomicUsize::new(0);
+
+struct RunningImport;
+
+impl RunningImport {
+    fn start() -> Self {
+        RUNNING_IMPORTS.fetch_add(1, Ordering::SeqCst);
+        Self
+    }
+}
+
+impl Drop for RunningImport {
+    fn drop(&mut self) {
+        RUNNING_IMPORTS.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
+/// The person chose to close although an import is running. SQLite discards the unfinished
+/// write, and a profile that was being replaced is restored at the next start.
+#[tauri::command]
+fn close_during_import(app: AppHandle) {
+    app.exit(0);
+}
+
 #[tauri::command]
 async fn select_file() -> Result<Option<String>, String> {
     let file = rfd::FileDialog::new()
@@ -199,10 +236,15 @@ async fn inspect_genome(app: AppHandle, file_path: String) -> Result<GenomeImpor
     let data_dir = get_data_dir(&app);
     let db_path = get_db_path(&app);
     tauri::async_runtime::spawn_blocking(move || {
+        emit_import_progress(&app, 5, "Checking the coordinate map...");
         drop(load_required_liftover_engine(&data_dir, &db_path)?);
         let source_path = Path::new(&file_path);
+        emit_import_progress(&app, 20, "Fingerprinting the DNA export...");
         let source_file_sha256_before = sha256_file(source_path)?;
-        let parsed = parser::parse_dna_file_with_metadata(&file_path, |_| {})?;
+        let parsed = parser::parse_dna_file_with_metadata(&file_path, |status| {
+            emit_import_progress(&app, 45, status);
+        })?;
+        emit_import_progress(&app, 85, "Confirming the DNA export did not change...");
         let source_file_sha256 = sha256_file(source_path)?;
         if source_file_sha256_before != source_file_sha256 {
             return Err(
@@ -872,7 +914,10 @@ async fn import_genome(
 ) -> Result<i64, String> {
     config::validate_import_path(&file_path)?;
     let app_handle = app.clone();
+    let running = RunningImport::start();
     tauri::async_runtime::spawn_blocking(move || {
+        let _running = running;
+        emit_import_progress(&app_handle, 2, "Loading file...");
         let data_dir = get_data_dir(&app_handle);
         let db_path = paths::db_path(&data_dir);
         let liftover_engine = load_required_liftover_engine(&data_dir, &db_path)?;
@@ -884,27 +929,9 @@ async fn import_genome(
                     .to_string(),
             );
         }
-        app_handle
-            .emit(
-                "import-progress",
-                ProgressPayload {
-                    percentage: 5,
-                    status: "Loading file...".to_string(),
-                },
-            )
-            .ok();
-
         let app_clone = app_handle.clone();
         let parsed = parser::parse_dna_file_with_metadata(&file_path, move |status| {
-            app_clone
-                .emit(
-                    "import-progress",
-                    ProgressPayload {
-                        percentage: 15,
-                        status: status.to_string(),
-                    },
-                )
-                .ok();
+            emit_import_progress(&app_clone, 15, status);
         })?;
 
         let post_parse_sha256 = sha256_file(source_path)?;
@@ -962,18 +989,17 @@ async fn import_genome(
             },
         )?;
 
-        app_handle
-            .emit(
-                "import-progress",
-                ProgressPayload {
-                    percentage: 96,
-                    status: "Building variant placement index...".to_string(),
-                },
-            )
-            .ok();
-
-        let sample_conn = db::connect_sample(&data_dir, sample_id).map_err(|e| e.to_string())?;
-        let index_status = match crate::offline::tier2::build_variant_locus_for_sample(&sample_conn, sample_id) {
+        // The profile is saved from here on: nothing below may report the import as failed.
+        emit_import_progress(&app_handle, 96, "Building variant placement index...");
+        let index_progress = |done: u64, total: u64| {
+            let step = (done * 3).checked_div(total).unwrap_or(0).min(3) as u32;
+            emit_import_progress(
+                &app_handle,
+                96 + step,
+                &format!("Building variant placement index: {done}/{total}..."),
+            );
+        };
+        let index_status = match db::build_imported_sample_index(&data_dir, sample_id, &index_progress) {
             Ok(placements) => format!("Variant placement index ready ({placements} placements)."),
             Err(e) => {
                 eprintln!(
@@ -983,24 +1009,8 @@ async fn import_genome(
                 "Variant placement index unavailable; keeping the imported genotype data.".to_string()
             }
         };
-        app_handle
-            .emit(
-                "import-progress",
-                ProgressPayload {
-                    percentage: 98,
-                    status: index_status,
-                },
-            )
-            .ok();
-        app_handle
-            .emit(
-                "import-progress",
-                ProgressPayload {
-                    percentage: 100,
-                    status: "DNA profile import complete.".to_string(),
-                },
-            )
-            .ok();
+        emit_import_progress(&app_handle, 99, &index_status);
+        emit_import_progress(&app_handle, 100, "DNA profile import complete.");
 
         Ok(sample_id)
     })
@@ -2497,6 +2507,10 @@ pub fn run() {
         .setup(|app| {
             let data_dir = paths::initialize_data_dir(app.handle());
             app_log::init(data_dir.clone());
+            // Before any command opens a profile: finish what a killed app left half done.
+            if let Err(error) = db::recover_profile_changes_at_startup(&data_dir) {
+                app_log::log("PROFILE_RECOVERY", &error);
+            }
             db::dump_default_marker_packs_if_missing(&data_dir);
             let _ = pack_refresh::refresh_installed_packs(&data_dir);
             let _ = research::pack_draft::ensure_research_found_pack(&data_dir);
@@ -2555,9 +2569,15 @@ pub fn run() {
                         ),
                     );
                 }
-                window.on_window_event(|event| {
+                let app_handle = app.handle().clone();
+                window.on_window_event(move |event| {
                     if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                         if crate::portable_update::update_in_progress() {
+                            api.prevent_close();
+                        } else if RUNNING_IMPORTS.load(Ordering::SeqCst) > 0
+                            && app_handle.emit("import-close-requested", ()).is_ok()
+                        {
+                            // The window asks; "Close anyway" calls `close_during_import`.
                             api.prevent_close();
                         }
                     }
@@ -2590,6 +2610,7 @@ pub fn run() {
             apply_marker_pack_update,
             query_local_reference_db,
             import_genome,
+            close_during_import,
             inspect_genome,
             get_samples,
             query_rsids,

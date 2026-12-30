@@ -19,6 +19,79 @@ import { clearProfileScopedSessionState, clearProfileScopedStorage } from "./pro
 import { isCallableGenotype } from "./genotype";
 import type { ImportPhase } from "./importProgress";
 
+type ImportStatePatch = Parameters<ImportGenomeParams["onState"]>[0];
+
+export interface LoadImportedProfileParams {
+  sampleId: number;
+  successMessage: string;
+  onState: (patch: ImportStatePatch) => void;
+  refreshSamples: () => Promise<GenomeSample[]>;
+  selectSample: (sample: GenomeSample) => void | Promise<void>;
+  reportFailure?: () => string;
+}
+
+/**
+ * Opens a profile that is already saved and prepares its report. It is also the "Try again" for a
+ * failure after saving, so it never imports.
+ */
+export async function loadImportedProfile({
+  sampleId,
+  successMessage,
+  onState,
+  refreshSamples,
+  selectSample,
+  reportFailure,
+}: LoadImportedProfileParams): Promise<void> {
+  onState({
+    isImporting: true,
+    importError: "",
+    importPhase: "profile",
+    progressPercent: 100,
+    progressStatus: "DNA records committed — loading the imported profile…",
+  });
+  try {
+    const samples = await refreshSamples();
+    const newSample = samples.find((s) => s.id === sampleId);
+    if (!newSample) {
+      throw new Error("The new profile was not returned when the profile list refreshed.");
+    }
+
+    onState({
+      importPhase: "report",
+      progressPercent: 100,
+      progressStatus: "Profile loaded — preparing the trait report…",
+    });
+    await selectSample(newSample);
+    const reportError = reportFailure?.();
+    if (reportError) {
+      throw new Error(reportError);
+    }
+
+    onState({
+      importPhase: "ready",
+      progressPercent: 100,
+      progressStatus: "Profile and report ready.",
+      importSuccess: successMessage,
+      filePath: "",
+      sampleNameInput: "",
+    });
+    // Leave the completed state visible long enough for the final checkpoint
+    // to paint before the workspace returns.
+    await new Promise<void>((resolve) => setTimeout(resolve, 700));
+  } catch (err: unknown) {
+    const reason = err instanceof Error ? err.message : String(err);
+    onState({
+      importPhase: "error",
+      progressStatus: "The profile was saved, but it could not be opened.",
+      importError: `The profile was saved, so do not import the file again. ${reason}`,
+      filePath: "",
+      sampleNameInput: "",
+    });
+  } finally {
+    onState({ isImporting: false });
+  }
+}
+
 export interface ImportGenomeParams {
   filePath: string;
   sampleNameInput: string;
@@ -37,14 +110,18 @@ export interface ImportGenomeParams {
     importProfileName?: string;
     filePath?: string;
     sampleNameInput?: string;
+    /** Set once the backend has saved the profile; null while nothing is saved. */
+    importSavedSampleId?: number | null;
   }) => void;
   refreshSamples: () => Promise<GenomeSample[]>;
   selectSample: (sample: GenomeSample) => void | Promise<void>;
+  /** The report error left by `selectSample`, which does not throw when a report fails. */
+  reportFailure?: () => string;
 }
 
 export async function runImportGenome(
   e: Event,
-  { filePath, sampleNameInput, existingSamples, selectedSampleId, onConfirmationRequired, onState, refreshSamples, selectSample }: ImportGenomeParams,
+  { filePath, sampleNameInput, existingSamples, selectedSampleId, onConfirmationRequired, onState, refreshSamples, selectSample, reportFailure }: ImportGenomeParams,
 ): Promise<void> {
   e.preventDefault();
   const normalizedName = sampleNameInput.trim();
@@ -61,6 +138,7 @@ export async function runImportGenome(
     importPhase: "preview",
     importPreview: null,
     importProfileName: normalizedName,
+    importSavedSampleId: null,
     progressPercent: 0,
     progressStatus: "Checking the DNA export before writing…",
   });
@@ -91,55 +169,45 @@ export async function runImportGenome(
         : "Preparing profile replacement…",
     });
 
+    // The backend only rejects when the profile was not saved.
+    let sampleId: number;
     try {
-      const sampleId = await apiImportGenome(
+      sampleId = await apiImportGenome(
         filePath,
         normalizedName,
         preview.source_file_sha256,
         replaceExistingSampleId,
       );
-      onState({
-        importPhase: "profile",
-        progressPercent: 100,
-        progressStatus: "DNA records committed — loading the imported profile…",
-      });
-      if (replaceExistingSampleId != null) {
-        clearProfileScopedSessionState(replaceExistingSampleId, selectedSampleId === replaceExistingSampleId);
-      }
-      const samples = await refreshSamples();
-      const newSample = samples.find((s) => s.id === sampleId);
-      if (!newSample) {
-        throw new Error("The import completed, but the new profile was not returned when the profile list refreshed.");
-      }
-
-      onState({
-        importPhase: "report",
-        progressPercent: 100,
-        progressStatus: "Profile loaded — preparing the trait report…",
-      });
-      await selectSample(newSample);
-
-      const action = replaceExistingSampleId == null ? "Successfully imported" : "Successfully replaced";
-      onState({
-        importPhase: "ready",
-        progressPercent: 100,
-        progressStatus: "Profile and report ready.",
-        importSuccess: `${action} profile as ID: ${sampleId}.`,
-        filePath: "",
-        sampleNameInput: "",
-      });
-      // Leave the completed state visible long enough for the final checkpoint
-      // to paint before the workspace returns.
-      await new Promise<void>((resolve) => setTimeout(resolve, 700));
     } catch (err: unknown) {
+      const outcome = replaceExistingSampleId == null
+        ? "No profile was saved."
+        : "The profile was not replaced; your previous data is kept.";
       onState({
         importPhase: "error",
-        progressStatus: "Import stopped safely — review the error and retry.",
-        importError: String(err),
+        progressStatus: outcome,
+        importError: `${outcome} ${String(err)}`,
+        isImporting: false,
       });
-    } finally {
-      onState({ isImporting: false });
+      return;
     }
+
+    onState({ importSavedSampleId: sampleId });
+    if (replaceExistingSampleId != null) {
+      try {
+        clearProfileScopedSessionState(replaceExistingSampleId, selectedSampleId === replaceExistingSampleId);
+      } catch (err: unknown) {
+        console.error("Could not clear the replaced profile's session state", err);
+      }
+    }
+    const action = replaceExistingSampleId == null ? "Successfully imported" : "Successfully replaced";
+    await loadImportedProfile({
+      sampleId,
+      successMessage: `${action} profile as ID: ${sampleId}.`,
+      onState,
+      refreshSamples,
+      selectSample,
+      reportFailure,
+    });
   };
 
   const diagnostics = preview.diagnostics;

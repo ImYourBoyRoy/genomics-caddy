@@ -14,11 +14,13 @@ Operational Notes: Uses prepared statements and explicit transaction blocks for 
 
 use crate::liftover::LiftoverEngine;
 use crate::parser::{ImportProvenance, ParseDiagnostics, SnpRecord};
-use rusqlite::{Connection, OptionalExtension, Result, params};
-use std::path::Path;
+use rusqlite::{Connection, OptionalExtension, Result, TransactionBehavior, params};
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const DB_BOOTSTRAP_KEY: &str = "db_bootstrapped_v1";
+/// Page cache (64 MiB) for connections that bulk-write a freshly imported genome.
+const BULK_WRITE_CACHE_PRAGMA: &str = "PRAGMA cache_size = -65536;";
 /// Wait for locks instead of failing immediately when registry/sample/sidecar
 /// connections contend (sweep start, offline sync, cache writes).
 const SQLITE_BUSY_TIMEOUT: Duration = Duration::from_millis(8_000);
@@ -159,6 +161,27 @@ pub fn connect_registry_inventory(db_path: &Path) -> Result<Option<Connection>> 
 
 /// Opens an isolated sample database and attaches shared public reference databases.
 pub fn connect_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
+    let conn = open_sample(data_dir, sample_id)?;
+    // Existing samples created before variant_locus was in the sample schema
+    // get an empty table on first open — backfill once from genotypes.
+    maybe_backfill_variant_locus(&conn, sample_id)?;
+    Ok(conn)
+}
+
+/// Builds the variant placement index of a freshly imported profile, once. `connect_sample` would
+/// build it while opening, only for the caller to rebuild it.
+pub fn build_imported_sample_index(
+    data_dir: &Path,
+    sample_id: i64,
+    progress: &dyn Fn(u64, u64),
+) -> Result<u64, String> {
+    let conn = open_sample(data_dir, sample_id).map_err(|e| e.to_string())?;
+    conn.execute_batch(BULK_WRITE_CACHE_PRAGMA)
+        .map_err(|e| e.to_string())?;
+    crate::offline::tier2::build_variant_locus_for_sample_with_progress(&conn, sample_id, progress)
+}
+
+fn open_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
     std::fs::create_dir_all(crate::paths::sample_dir(data_dir, sample_id))
         .map_err(|_| rusqlite::Error::InvalidPath(crate::paths::sample_dir(data_dir, sample_id)))?;
     let conn =
@@ -185,9 +208,6 @@ pub fn connect_sample(data_dir: &Path, sample_id: i64) -> Result<Connection> {
         ],
     );
     ensure_sample_schema(&conn)?;
-    // Existing samples created before variant_locus was in the sample schema
-    // get an empty table on first open — backfill once from genotypes.
-    maybe_backfill_variant_locus(&conn, sample_id)?;
     Ok(conn)
 }
 
@@ -1718,6 +1738,10 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
     if provenance.import_id.trim().is_empty() {
         return Err("Import provenance is missing an import ID.".to_string());
     }
+    // Finish or undo anything a killed app left half done before looking at the profile folders.
+    if let Err(error) = recover_interrupted_profile_changes(conn, data_dir) {
+        crate::app_log::log("PROFILE_RECOVERY", &error);
+    }
     // Resolve the duplicate before opening a write transaction. A same-name
     // import must explicitly identify the profile it is replacing; otherwise
     // it cannot silently merge two genomes.
@@ -1775,13 +1799,12 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
     let sample_dir = crate::paths::sample_dir(data_dir, sample_id);
     let replacement_backup_dir = if replacing && sample_dir.exists() {
         clear_cached_conn();
-        let backup_dir = data_dir.join(format!(
-            ".genomics-caddy-sample-{sample_id}-replacement-backup"
-        ));
+        let backup_dir = Leftover::ReplacementBackup.path(data_dir, sample_id);
         if backup_dir.exists() {
-            return Err(format!(
-                "A previous replacement backup exists for profile {sample_id}; refusing to overwrite it."
-            ));
+            return Err(
+                "The previous copy of this profile could not be restored automatically, so nothing was changed. Close any other Genomics Caddy window, restart the app and try again."
+                    .to_string(),
+            );
         }
         std::fs::rename(&sample_dir, &backup_dir).map_err(|e| {
             format!("Failed to stage the existing profile for replacement: {e}")
@@ -1794,33 +1817,35 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
     let sample_result = (|| -> Result<(), String> {
         let mut sample_conn = connect_sample(data_dir, sample_id)
             .map_err(|e| format!("Failed to initialize sample database: {e}"))?;
+        sample_conn
+            .execute_batch(BULK_WRITE_CACHE_PRAGMA)
+            .map_err(|e| format!("Failed to tune sample database: {e}"))?;
         let tx = sample_conn
             .transaction()
             .map_err(|e| format!("Failed to start genotype transaction: {e}"))?;
 
-        if replacing {
-            // Derived findings, research jobs, chat sessions, and placement
-            // indexes describe the old genome and must not survive a replace.
-            tx.execute(
-                "DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE sample_id = ?)",
-                params![sample_id],
-            )
-            .map_err(|e| format!("Failed to clear old chat messages: {e}"))?;
-            for table in [
-                "chat_sessions",
-                "research_jobs",
-                "discovered_findings",
-                "vector_promoted_findings",
-                "variant_locus",
-                "genotypes",
-                "sequence_variants",
-                "structural_variants",
-                "finding_snapshot",
-                "finding_snapshot_meta",
-            ] {
-                tx.execute(&format!("DELETE FROM {table} WHERE sample_id = ?"), params![sample_id])
-                    .map_err(|e| format!("Failed to clear old {table}: {e}"))?;
-            }
+        // Derived findings, research jobs, chat sessions, and placement
+        // indexes describe the old genome and must not survive a replace. A new
+        // profile clears them too: a killed import may have left rows under its ID.
+        tx.execute(
+            "DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE sample_id = ?)",
+            params![sample_id],
+        )
+        .map_err(|e| format!("Failed to clear old chat messages: {e}"))?;
+        for table in [
+            "chat_sessions",
+            "research_jobs",
+            "discovered_findings",
+            "vector_promoted_findings",
+            "variant_locus",
+            "genotypes",
+            "sequence_variants",
+            "structural_variants",
+            "finding_snapshot",
+            "finding_snapshot_meta",
+        ] {
+            tx.execute(&format!("DELETE FROM {table} WHERE sample_id = ?"), params![sample_id])
+                .map_err(|e| format!("Failed to clear old {table}: {e}"))?;
         }
 
         let total = records.len();
@@ -1953,14 +1978,15 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
     })();
 
     if let Err(error) = sample_result {
-        let _ = registry_tx.rollback();
+        // Clean up before releasing the registry lock, so start-up repair elsewhere cannot interleave.
         let cleanup_result = if let Some(backup_dir) = replacement_backup_dir.as_ref() {
-            restore_replaced_sample_dir(data_dir, sample_id, backup_dir)
+            restore_sample_dir(data_dir, sample_id, backup_dir)
         } else {
             std::fs::remove_dir_all(&sample_dir).map_err(|e| {
                 format!("Failed to remove the incomplete replacement database: {e}")
             })
         };
+        let _ = registry_tx.rollback();
         if let Err(cleanup_error) = cleanup_result {
             return Err(format!("{error}; rollback cleanup also failed: {cleanup_error}"));
         }
@@ -1969,7 +1995,7 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
 
     if let Err(error) = registry_tx.commit() {
         let cleanup_result = if let Some(backup_dir) = replacement_backup_dir.as_ref() {
-            restore_replaced_sample_dir(data_dir, sample_id, backup_dir)
+            restore_sample_dir(data_dir, sample_id, backup_dir)
         } else {
             std::fs::remove_dir_all(&sample_dir).map_err(|e| {
                 format!("Failed to remove the unregistered sample database: {e}")
@@ -1981,9 +2007,14 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
         return Err(format!("Failed to commit profile transaction: {error}"));
     }
 
-    if let Some(backup_dir) = replacement_backup_dir {
-        std::fs::remove_dir_all(backup_dir)
-            .map_err(|e| format!("Profile replaced, but old-data cleanup failed: {e}"))?;
+    // The new copy is committed: failing to remove the old one must not report the import as failed.
+    if let Some(backup_dir) = replacement_backup_dir
+        && let Err(error) = std::fs::remove_dir_all(backup_dir)
+    {
+        crate::app_log::log(
+            "PROFILE_RECOVERY",
+            &format!("Profile replaced; the old copy is removed at the next start: {error}"),
+        );
     }
 
     // The outer import command still builds the variant-placement index after
@@ -1994,18 +2025,216 @@ pub fn import_genome_with_sequence_variants<F: Fn(u32, &str)>(
     Ok(sample_id)
 }
 
-fn restore_replaced_sample_dir(
-    data_dir: &Path,
-    sample_id: i64,
-    backup_dir: &Path,
-) -> Result<(), String> {
-    let sample_dir = crate::paths::sample_dir(data_dir, sample_id);
-    if sample_dir.exists() {
-        std::fs::remove_dir_all(&sample_dir)
-            .map_err(|e| format!("Failed to remove the staged replacement database: {e}"))?;
+// ---------------------------------------------------------------------------
+// Interrupted profile changes
+//
+// Replacing or deleting a profile first renames its folder inside the data folder, so a
+// killed app can leave that folder behind. It holds genotypes: it is either put back or
+// removed, and it is never removed while it is the only committed copy of a profile.
+// ---------------------------------------------------------------------------
+
+/// Declaration order is repair order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Leftover {
+    /// The profile as it was before a replacement started.
+    ReplacementBackup,
+    /// A profile folder staged for deletion.
+    DeletePending,
+    /// A half-written replacement set aside while the backup is put back.
+    DiscardedReplacement,
+}
+
+impl Leftover {
+    const ALL: [Self; 3] = [
+        Self::ReplacementBackup,
+        Self::DeletePending,
+        Self::DiscardedReplacement,
+    ];
+
+    fn suffix(self) -> &'static str {
+        match self {
+            Self::ReplacementBackup => "replacement-backup",
+            Self::DeletePending => "delete-pending",
+            Self::DiscardedReplacement => "replacement-discarded",
+        }
     }
-    std::fs::rename(backup_dir, &sample_dir)
-        .map_err(|e| format!("Failed to restore the previous profile database: {e}"))
+
+    fn path(self, data_dir: &Path, sample_id: i64) -> PathBuf {
+        data_dir.join(format!(
+            ".genomics-caddy-sample-{sample_id}-{}",
+            self.suffix()
+        ))
+    }
+}
+
+fn find_leftovers(data_dir: &Path) -> Vec<(Leftover, i64)> {
+    let Ok(entries) = std::fs::read_dir(data_dir) else {
+        return Vec::new();
+    };
+    let mut found: Vec<(Leftover, i64)> = entries
+        .flatten()
+        .filter_map(|entry| {
+            let name = entry.file_name();
+            let rest = name.to_str()?.strip_prefix(".genomics-caddy-sample-")?;
+            let (id, suffix) = rest.split_once('-')?;
+            let kind = Leftover::ALL.into_iter().find(|kind| kind.suffix() == suffix)?;
+            Some((kind, id.parse::<i64>().ok()?))
+        })
+        .collect();
+    found.sort_unstable();
+    found
+}
+
+/// True when the profile database in `sample_dir` has a row in any of `tables`. A database that
+/// cannot be read is an error, so it is never mistaken for an empty one.
+fn sample_dir_has_rows(sample_dir: &Path, tables: &[&str]) -> Result<bool> {
+    let path = sample_dir.join("genome.db");
+    if !path.is_file() {
+        return Ok(false);
+    }
+    // Read-write so SQLite can replay or discard the write-ahead log of a killed process.
+    let conn = Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+    conn.busy_timeout(SQLITE_BUSY_TIMEOUT)?;
+    for table in tables {
+        let present: bool = conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?)",
+            params![*table],
+            |row| row.get(0),
+        )?;
+        // `table` is always a constant from this module, never user input.
+        if present
+            && conn.query_row(&format!("SELECT EXISTS(SELECT 1 FROM {table})"), [], |row| {
+                row.get::<_, bool>(0)
+            })?
+        {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// Moves `saved` back into the profile folder. What is there now is set aside first and removed
+/// only after the move succeeded, so no step leaves the profile without a complete copy.
+fn restore_sample_dir(data_dir: &Path, sample_id: i64, saved: &Path) -> Result<(), String> {
+    let sample_dir = crate::paths::sample_dir(data_dir, sample_id);
+    let discarded = Leftover::DiscardedReplacement.path(data_dir, sample_id);
+    if sample_dir.exists() {
+        if discarded.exists() {
+            std::fs::remove_dir_all(&discarded)
+                .map_err(|e| format!("Failed to remove an earlier incomplete database: {e}"))?;
+        }
+        std::fs::rename(&sample_dir, &discarded)
+            .map_err(|e| format!("Failed to set aside the incomplete database: {e}"))?;
+    }
+    if let Err(error) = std::fs::rename(saved, &sample_dir) {
+        let _ = std::fs::rename(&discarded, &sample_dir);
+        return Err(format!("Failed to restore the previous profile database: {error}"));
+    }
+    if discarded.exists()
+        && let Err(error) = std::fs::remove_dir_all(&discarded)
+    {
+        crate::app_log::log(
+            "PROFILE_RECOVERY",
+            &format!("Could not remove an incomplete database yet: {error}"),
+        );
+    }
+    Ok(())
+}
+
+fn recover_leftover(
+    registry: &Connection,
+    data_dir: &Path,
+    kind: Leftover,
+    sample_id: i64,
+) -> Result<(), String> {
+    let leftover = kind.path(data_dir, sample_id);
+    if !leftover.exists() {
+        return Ok(());
+    }
+    let registered: bool = registry
+        .query_row(
+            "SELECT EXISTS(SELECT 1 FROM samples WHERE id = ?)",
+            params![sample_id],
+            |row| row.get(0),
+        )
+        .map_err(|e| format!("Failed to read the profile registry: {e}"))?;
+    // An unregistered ID means the profile was deleted, so what is left of it goes too.
+    if registered {
+        let sample_dir = crate::paths::sample_dir(data_dir, sample_id);
+        let keep_current = match kind {
+            // A replacement writes its provenance in the same transaction as its genotypes.
+            Leftover::ReplacementBackup => sample_dir_has_rows(&sample_dir, &["import_provenance"]),
+            // An interrupted delete: opening the profile may have recreated an empty database.
+            Leftover::DeletePending => {
+                sample_dir_has_rows(&sample_dir, &["import_provenance", "genotypes"])
+            }
+            Leftover::DiscardedReplacement => Ok(sample_dir.exists()),
+        }
+        .map_err(|e| format!("Could not read the current profile database: {e}"))?;
+        if !keep_current {
+            if kind == Leftover::DiscardedReplacement {
+                return Ok(());
+            }
+            if leftover.join("genome.db").is_file() || !sample_dir.exists() {
+                return restore_sample_dir(data_dir, sample_id, &leftover);
+            }
+        }
+    }
+    std::fs::remove_dir_all(&leftover).map_err(|e| format!("Failed to remove old profile data: {e}"))
+}
+
+/// Puts back or removes every folder an interrupted replacement or deletion left behind.
+pub fn recover_interrupted_profile_changes(
+    conn: &mut Connection,
+    data_dir: &Path,
+) -> Result<(), String> {
+    let found = find_leftovers(data_dir);
+    if found.is_empty() {
+        return Ok(());
+    }
+    // Replacing and deleting hold the registry write lock while their folders are moved, so a
+    // change still running in another window or process is never "repaired" underneath it.
+    let lock = conn
+        .transaction_with_behavior(TransactionBehavior::Immediate)
+        .map_err(|e| format!("Failed to lock the profile registry: {e}"))?;
+    clear_cached_conn();
+    let failures: Vec<String> = found
+        .into_iter()
+        .filter_map(|(kind, sample_id)| {
+            recover_leftover(&lock, data_dir, kind, sample_id)
+                .err()
+                .map(|e| format!("profile {sample_id}: {e}"))
+        })
+        .collect();
+    drop(lock);
+    if failures.is_empty() {
+        Ok(())
+    } else {
+        Err(failures.join("; "))
+    }
+}
+
+/// Start-up repair. Opens nothing when no folder was left behind.
+pub fn recover_profile_changes_at_startup(data_dir: &Path) -> Result<(), String> {
+    let registry = crate::paths::db_path(data_dir);
+    if find_leftovers(data_dir).is_empty() || !registry.is_file() {
+        return Ok(());
+    }
+    let mut conn =
+        Connection::open_with_flags(&registry, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE)
+            .map_err(|e| format!("Failed to open the profile registry: {e}"))?;
+    conn.busy_timeout(SQLITE_BUSY_TIMEOUT)
+        .map_err(|e| format!("Failed to open the profile registry: {e}"))?;
+    recover_interrupted_profile_changes(&mut conn, data_dir)
+}
+
+/// Removes every folder an interrupted change left behind. Only for "erase all data".
+pub fn remove_all_profile_leftovers(data_dir: &Path) -> Result<(), String> {
+    for (kind, sample_id) in find_leftovers(data_dir) {
+        std::fs::remove_dir_all(kind.path(data_dir, sample_id))
+            .map_err(|e| format!("Failed to remove old profile data: {e}"))?;
+    }
+    Ok(())
 }
 
 /// Retrieves list of all imported samples from the registry database.
@@ -2180,12 +2409,14 @@ pub fn delete_sample_with_id_reuse(
         return Err(rusqlite::Error::QueryReturnedNoRows);
     }
 
+    if let Err(error) = recover_interrupted_profile_changes(conn, data_dir) {
+        crate::app_log::log("PROFILE_RECOVERY", &error);
+    }
     clear_cached_conn();
     let sample_dir = crate::paths::sample_dir(data_dir, sample_id);
-    let tx = conn.transaction()?;
-    let pending_dir = data_dir.join(format!(
-        ".genomics-caddy-sample-{sample_id}-delete-pending"
-    ));
+    // Take the write lock before moving the folder: repair in another process waits on it.
+    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let pending_dir = Leftover::DeletePending.path(data_dir, sample_id);
     let pending_dir = if sample_dir.exists() {
         if pending_dir.exists() {
             return Err(rusqlite::Error::InvalidPath(pending_dir));
@@ -2209,9 +2440,12 @@ pub fn delete_sample_with_id_reuse(
         }
         return Err(error);
     }
-    if let Some(pending_dir) = pending_dir {
-        std::fs::remove_dir_all(&pending_dir)
-            .map_err(|_| rusqlite::Error::InvalidPath(pending_dir))?;
+    // The staged folder, plus anything an earlier interrupted change left for this profile.
+    for kind in Leftover::ALL {
+        let path = kind.path(data_dir, sample_id);
+        if path.exists() {
+            std::fs::remove_dir_all(&path).map_err(|_| rusqlite::Error::InvalidPath(path))?;
+        }
     }
 
     // Profile IDs are local storage slots, not permanent public identifiers.
@@ -3462,6 +3696,7 @@ mod import_lifecycle_tests {
         connect_sample, connect_sample_from_registry_path, delete_sample,
         delete_sample_with_id_reuse, import_raw_genome,
         import_raw_genome_with_provenance, ensure_sample_schema, sample_is_registered,
+        Leftover, recover_interrupted_profile_changes, remove_all_profile_leftovers,
     };
     use crate::parser::{ImportProvenance, ParseDiagnostics, SnpRecord};
     use rusqlite::{Connection, params};
@@ -3535,6 +3770,157 @@ mod import_lifecycle_tests {
             |row| row.get(0),
         )
         .expect("count genotypes")
+    }
+
+    fn import_fixture(
+        conn: &mut Connection,
+        data_dir: &Path,
+        rsids: &[&str],
+        replace: Option<i64>,
+    ) -> i64 {
+        let records: Vec<SnpRecord> = rsids
+            .iter()
+            .zip(101..)
+            .map(|(rsid, position)| record(rsid, position))
+            .collect();
+        import_raw_genome(conn, data_dir, "Fixture", &records, None, replace, |_, _| {})
+            .expect("import fixture")
+    }
+
+    /// The on-disk state of a replacement killed before its genotypes were committed: the old
+    /// folder renamed away and an empty database in its place.
+    fn kill_replacement_mid_insert(data_dir: &Path, sample_id: i64) -> PathBuf {
+        let backup = Leftover::ReplacementBackup.path(data_dir, sample_id);
+        fs::rename(crate::paths::sample_dir(data_dir, sample_id), &backup).expect("stage backup");
+        drop(connect_sample(data_dir, sample_id).expect("empty replacement database"));
+        backup
+    }
+
+    #[test]
+    fn killed_replacement_restores_the_previous_profile() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-old-a", "rs-old-b"], None);
+        let backup = kill_replacement_mid_insert(&data_dir, sample_id);
+
+        recover_interrupted_profile_changes(&mut conn, &data_dir).expect("recover");
+
+        assert!(!backup.exists());
+        assert!(!Leftover::DiscardedReplacement.path(&data_dir, sample_id).exists());
+        assert_eq!(genotype_count(&data_dir, sample_id), 2);
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn replacing_again_works_after_a_killed_replacement() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-old-a", "rs-old-b"], None);
+        let backup = kill_replacement_mid_insert(&data_dir, sample_id);
+
+        import_fixture(&mut conn, &data_dir, &["rs-new"], Some(sample_id));
+
+        assert!(!backup.exists());
+        assert_eq!(genotype_count(&data_dir, sample_id), 1);
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn committed_replacement_keeps_the_new_data_and_drops_the_backup() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-old-a", "rs-old-b"], None);
+        let backup = Leftover::ReplacementBackup.path(&data_dir, sample_id);
+        let kept = data_dir.join("kept-new");
+        // Build a committed "new" profile, then recreate the state before backup removal.
+        import_fixture(&mut conn, &data_dir, &["rs-new"], Some(sample_id));
+        fs::rename(crate::paths::sample_dir(&data_dir, sample_id), &kept).expect("hold new");
+        drop(connect_sample(&data_dir, sample_id).expect("old stand-in"));
+        fs::rename(crate::paths::sample_dir(&data_dir, sample_id), &backup).expect("backup");
+        fs::rename(&kept, crate::paths::sample_dir(&data_dir, sample_id)).expect("new in place");
+
+        recover_interrupted_profile_changes(&mut conn, &data_dir).expect("recover");
+
+        assert!(!backup.exists());
+        assert_eq!(genotype_count(&data_dir, sample_id), 1);
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn an_unreadable_new_database_never_costs_the_backup() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-old"], None);
+        let backup = Leftover::ReplacementBackup.path(&data_dir, sample_id);
+        fs::rename(crate::paths::sample_dir(&data_dir, sample_id), &backup).expect("stage backup");
+        fs::create_dir_all(crate::paths::sample_dir(&data_dir, sample_id)).expect("sample dir");
+        fs::write(crate::paths::sample_db_path(&data_dir, sample_id), vec![b'x'; 4096])
+            .expect("unreadable database");
+
+        assert!(recover_interrupted_profile_changes(&mut conn, &data_dir).is_err());
+
+        assert!(backup.join("genome.db").is_file());
+        assert!(crate::paths::sample_db_path(&data_dir, sample_id).is_file());
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn interrupted_delete_restores_a_still_registered_profile() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-a", "rs-b"], None);
+        let pending = Leftover::DeletePending.path(&data_dir, sample_id);
+        fs::rename(crate::paths::sample_dir(&data_dir, sample_id), &pending).expect("stage delete");
+        drop(connect_sample(&data_dir, sample_id).expect("recreated empty database"));
+
+        recover_interrupted_profile_changes(&mut conn, &data_dir).expect("recover");
+
+        assert!(!pending.exists());
+        assert_eq!(genotype_count(&data_dir, sample_id), 2);
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn deleted_profiles_leave_no_backup_or_pending_folder() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let sample_id = import_fixture(&mut conn, &data_dir, &["rs-a"], None);
+        let leftovers = Leftover::ALL.map(|kind| kind.path(&data_dir, sample_id));
+        for leftover in &leftovers {
+            fs::create_dir_all(leftover).expect("leftover");
+            fs::write(leftover.join("genome.db"), b"synthetic").expect("database stand-in");
+        }
+
+        delete_sample(&mut conn, &data_dir, sample_id).expect("delete profile");
+        assert!(leftovers.iter().all(|leftover| !leftover.exists()));
+
+        // A backup orphaned by an older build, and the erase-all path.
+        fs::create_dir_all(&leftovers[0]).expect("orphan backup");
+        recover_interrupted_profile_changes(&mut conn, &data_dir).expect("recover");
+        assert!(!leftovers[0].exists());
+        fs::create_dir_all(&leftovers[1]).expect("pending folder");
+        remove_all_profile_leftovers(&data_dir).expect("erase leftovers");
+        assert!(!leftovers[1].exists());
+        let _ = fs::remove_dir_all(data_dir);
+    }
+
+    #[test]
+    fn a_new_profile_clears_rows_left_under_its_id_by_a_killed_import() {
+        let data_dir = test_data_dir();
+        let mut conn = registry();
+        let orphan = connect_sample(&data_dir, 1).expect("orphan database");
+        orphan
+            .execute(
+                "INSERT INTO genotypes (sample_id, rsid, chromosome, allele1, allele2)
+                 VALUES (1, 'rs-a', '1', 'A', 'G')",
+                [],
+            )
+            .expect("orphan row");
+        drop(orphan);
+
+        assert_eq!(import_fixture(&mut conn, &data_dir, &["rs-a"], None), 1);
+        assert_eq!(genotype_count(&data_dir, 1), 1);
+        let _ = fs::remove_dir_all(data_dir);
     }
 
     #[test]

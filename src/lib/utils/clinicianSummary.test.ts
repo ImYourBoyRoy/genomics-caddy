@@ -139,7 +139,7 @@ describe('clinician summary copy counts', () => {
     expect(summaryFor([called('AG', 1)]).priority[0].copies).toBe('1 copy of the A version');
     const two = summaryFor([called('AA', 2)]);
     expect(two.priority[0].copies).toBe('2 copies of the A version');
-    expect(renderClinicianSummaryMarkdown(two)).toContain('2 copies of the A version');
+    expect(renderClinicianSummaryMarkdown(two).join('\n')).toContain('2 copies of the A version');
   });
 
   it('says so rather than guessing when the count cannot be determined', () => {

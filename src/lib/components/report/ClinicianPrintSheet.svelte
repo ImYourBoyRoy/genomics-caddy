@@ -216,7 +216,7 @@
     {#if summary.tests.length === 0}
       <p>{CLINICIAN_EMPTY_TESTS}</p>
     {:else}
-      <ul>
+      <ul class="cps-followup">
         {#each summary.tests as test, index (index)}
           <li><strong>{test.name}</strong> — {test.reason} <span class="cps-sub">basis: {test.basis}</span></li>
         {/each}
@@ -243,8 +243,7 @@
         <li>{item}</li>
       {/each}
     </ul>
-    <p class="cps-note">{boundary}</p>
-    <p class="cps-note">{privacy}</p>
+    <p class="cps-note">{boundary} {privacy}</p>
   </footer>
 </article>
 
@@ -277,7 +276,7 @@
       background: #fff;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       font-size: 9pt;
-      line-height: 1.3;
+      line-height: 1.22;
     }
 
     .cps-head {
@@ -299,7 +298,7 @@
     }
 
     h2 {
-      margin: 6.5pt 0 2.5pt;
+      margin: 5pt 0 2pt;
       padding-bottom: 1.5pt;
       border-bottom: 0.75pt solid #94a3b8;
       font-size: 10.5pt;
@@ -358,7 +357,7 @@
     }
 
     .c-marker {
-      width: 19%;
+      width: 13%;
     }
 
     .c-topic {
@@ -366,7 +365,7 @@
     }
 
     .c-confirm {
-      width: 51%;
+      width: 57%;
     }
 
     .v-marker {
@@ -386,15 +385,15 @@
     }
 
     .c-pathway {
-      width: 25%;
+      width: 22%;
     }
 
     .c-coverage {
-      width: 38%;
+      width: 29%;
     }
 
     .c-components {
-      width: 37%;
+      width: 49%;
     }
 
     .cps-label {
@@ -475,7 +474,8 @@
     }
 
     footer ul,
-    .cps-questions {
+    .cps-questions,
+    .cps-followup {
       columns: 2;
       column-gap: 14pt;
     }

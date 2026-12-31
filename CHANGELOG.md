@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed (clinician PDF)
+- A heavy report fits on two pages again. Column widths and spacing are tighter and the follow-up list prints in two columns; no text was removed.
+
 ## 0.2.18 — 2026-12-30
 
 ### Fixed (DNA import)

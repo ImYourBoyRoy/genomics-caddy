@@ -325,6 +325,15 @@
     margin-top: 16px;
   }
 
+  /* Set by utils/printFlow.ts on WebKit, which splits tall grid and flex boxes badly: they print as plain blocks. */
+  .main-content .print-flow {
+    display: block !important;
+  }
+
+  .main-content .print-flow > * {
+    margin-block-end: 0.6rem;
+  }
+
   /* A sticky table header is a screen aid inside a scroll box. */
   .main-content th {
     position: static !important;

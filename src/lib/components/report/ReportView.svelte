@@ -56,6 +56,7 @@
   import { DEFAULT_REPORT_VIEW, viewForChapter, type ReportViewId } from '../../utils/reportViews';
   import { endPrintBuild, requestPrintBuild } from '../../utils/reportPrintBuild.svelte';
   import { printThenRestoreOnReturn } from '../../utils/printDialog';
+  import { flowForPrint } from '../../utils/printFlow';
 
   /*
   Module Docstring:
@@ -349,8 +350,10 @@
     const previousChapterOpen = { ...chapterOpen };
     const previousClinicalProvenanceExpanded = clinicalProvenanceExpanded;
     isPreparingPrint = true;
+    let unflow = () => {};
     const restore = () => {
       if (printRestore !== restore) return;
+      unflow();
       collapsedSections = previousCollapsedSections;
       chapterOpen = previousChapterOpen;
       endPrintBuild();
@@ -372,6 +375,7 @@
     await tick();
     await new Promise<void>((resolve) => window.setTimeout(resolve, 300));
     if (printRestore !== restore) return;
+    unflow = flowForPrint(document.querySelector('.main-content'));
 
     // The expanded layout stays until the person is back (utils/printDialog.ts); the buttons are free at once.
     try {

@@ -1,6 +1,7 @@
 <!-- ./src/lib/components/report/DashboardSummaryPanel.svelte -->
 <script lang="ts">
 import { tick, type Snippet } from 'svelte';
+import { printBuild } from '../../utils/reportPrintBuild.svelte';
 import type { GeneratedReport } from '../../types/genomics';
 import allergySensitivityCatalog from '../../marker-packs/allergy_sensitivity_catalog.json';
 import sourceRegistry from '../../marker-packs/source_registry.json';
@@ -175,6 +176,11 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     loadedCollapseProfileId = sampleId;
     collapsed = next;
   });
+
+  /** Paper shows every panel; the reader's own choice stays in `collapsed` and comes back after printing. */
+  let shut = $derived(printBuild.requested
+    ? { allergy: false, medication: false, labTests: false, diet: false, supplements: false, activity: false }
+    : collapsed);
 
   function toggle(section: keyof typeof collapsed) {
     collapsed = { ...collapsed, [section]: !collapsed[section] };
@@ -613,14 +619,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
         </div>
       </div>
 
-    <section class="summary-card card allergy-card" class:collapsed={collapsed.allergy} aria-labelledby="allergy-map-title">
+    <section class="summary-card card allergy-card" class:collapsed={shut.allergy} aria-labelledby="allergy-map-title">
       <h3 class="card-header-heading">
-        <button type="button" class="card-header" onclick={() => toggle('allergy')} aria-expanded={!collapsed.allergy} aria-controls="allergy-map-body">
+        <button type="button" class="card-header" onclick={() => toggle('allergy')} aria-expanded={!shut.allergy} aria-controls="allergy-map-body">
           <span class="card-header-title">Allergy &amp; sensitivity map</span>
-          <span class="chevron">{collapsed.allergy ? '▶' : '▼'}</span>
+          <span class="chevron">{shut.allergy ? '▶' : '▼'}</span>
         </button>
       </h3>
-      {#if collapsed.allergy}
+      {#if shut.allergy}
         <div id="allergy-map-body" hidden aria-hidden="true"></div>
       {:else}
         <div class="card-body allergy-map-body" id="allergy-map-body">
@@ -727,14 +733,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     <div class="grid-layout clinical-guidance-grid">
     {#if hasMedicationGuidance}
-      <div class="summary-card card" class:collapsed={collapsed.medication}>
+      <div class="summary-card card" class:collapsed={shut.medication}>
         <h3 class="card-header-heading">
-          <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!collapsed.medication} aria-controls="medication-body">
+          <button type="button" class="card-header" onclick={() => toggle('medication')} aria-expanded={!shut.medication} aria-controls="medication-body">
             <span class="card-header-title">Medication pathways</span>
-            <span class="chevron">{collapsed.medication ? '▶' : '▼'}</span>
+            <span class="chevron">{shut.medication ? '▶' : '▼'}</span>
           </button>
         </h3>
-        {#if collapsed.medication}
+        {#if shut.medication}
           <div id="medication-body" hidden aria-hidden="true"></div>
         {:else}
           <div class="card-body" id="medication-body">
@@ -769,21 +775,21 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     <!-- Labs: full-width, grouped & compact (open by default) -->
     {#if plan.labTests.length > 0}
-      <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={collapsed.labTests}>
+      <div id="lab-followups-card" class="summary-card card card-lab-followups" class:collapsed={shut.labTests}>
         <h3 class="card-header-heading">
-          <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!collapsed.labTests} aria-controls="lab-followups-body">
+          <button type="button" class="card-header" onclick={() => toggle('labTests')} aria-expanded={!shut.labTests} aria-controls="lab-followups-body">
             <span class="card-header-title">Lab &amp; screening follow-ups ({plan.labTests.length})</span>
-            <span class="chevron">{collapsed.labTests ? '▶' : '▼'}</span>
+            <span class="chevron">{shut.labTests ? '▶' : '▼'}</span>
           </button>
         </h3>
-        {#if collapsed.labTests}
+        {#if shut.labTests}
           <div id="lab-followups-body" hidden aria-hidden="true"></div>
         {:else}
           <div class="card-body lab-body" id="lab-followups-body">
             <p class="section-hint">Grouped by priority</p>
             <div class="lab-tier-stack">
               {#each plan.labGroups as group, groupIndex (group.label)}
-                <details class="lab-tier-block" open={groupIndex === 0}>
+                <details class="lab-tier-block" open={groupIndex === 0 || printBuild.requested}>
                   <summary class="lab-tier-toggle">
                     <span class="lab-tier-header">
                       <span class="lab-tier-title">{group.label}</span>
@@ -860,14 +866,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
     <div class="action-row nutrition-action-row">
       <!-- Panel 2: Dietary Guidance -->
       {#if plan.diet.favor.length > 0 || plan.diet.avoid.length > 0 || plan.foodSafety.explicitExclusions.length > 0 || plan.foodSafety.confirmedAllergies.length > 0 || plan.foodSafety.suspectedAllergies.length > 0 || plan.foodSafety.relevantRules.length > 0 || plan.foodSafety.suppressedSuggestions.length > 0}
-        <div class="summary-card card" class:collapsed={collapsed.diet}>
+        <div class="summary-card card" class:collapsed={shut.diet}>
           <h3 class="card-header-heading">
-            <button type="button" class="card-header" onclick={() => toggle('diet')} aria-expanded={!collapsed.diet} aria-controls="dietary-alignment-body">
+            <button type="button" class="card-header" onclick={() => toggle('diet')} aria-expanded={!shut.diet} aria-controls="dietary-alignment-body">
               <span class="card-header-title">Food ideas</span>
-              <span class="chevron">{collapsed.diet ? '▶' : '▼'}</span>
+              <span class="chevron">{shut.diet ? '▶' : '▼'}</span>
             </button>
           </h3>
-          {#if collapsed.diet}
+          {#if shut.diet}
             <div id="dietary-alignment-body" hidden aria-hidden="true"></div>
           {:else}
             <div class="card-body" id="dietary-alignment-body">
@@ -946,14 +952,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
       <!-- Panel 3: Supplements -->
       {#if plan.supplements.length > 0 || plan.supplementAvoid.length > 0 || plan.supplementSafety.relevantRules.length > 0}
-        <div class="summary-card card" class:collapsed={collapsed.supplements}>
+        <div class="summary-card card" class:collapsed={shut.supplements}>
           <h3 class="card-header-heading">
-            <button type="button" class="card-header" onclick={() => toggle('supplements')} aria-expanded={!collapsed.supplements} aria-controls="supplements-body">
+            <button type="button" class="card-header" onclick={() => toggle('supplements')} aria-expanded={!shut.supplements} aria-controls="supplements-body">
               <span class="card-header-title">Supplement ideas</span>
-              <span class="chevron">{collapsed.supplements ? '▶' : '▼'}</span>
+              <span class="chevron">{shut.supplements ? '▶' : '▼'}</span>
             </button>
           </h3>
-          {#if collapsed.supplements}
+          {#if shut.supplements}
             <div id="supplements-body" hidden aria-hidden="true"></div>
           {:else}
             <div class="card-body" id="supplements-body">
@@ -1005,14 +1011,14 @@ import type { PresentationMode } from '../../utils/presentationPreferences';
 
     <div class="grid-layout">
     {#if plan.activity.relevantDomains.length > 0}
-      <div class="summary-card card" class:collapsed={collapsed.activity}>
+      <div class="summary-card card" class:collapsed={shut.activity}>
         <h3 class="card-header-heading">
-          <button type="button" class="card-header" onclick={() => toggle('activity')} aria-expanded={!collapsed.activity} aria-controls="activity-body">
+          <button type="button" class="card-header" onclick={() => toggle('activity')} aria-expanded={!shut.activity} aria-controls="activity-body">
             <span class="card-header-title">Training &amp; Recovery</span>
-            <span class="chevron">{collapsed.activity ? '▶' : '▼'}</span>
+            <span class="chevron">{shut.activity ? '▶' : '▼'}</span>
           </button>
         </h3>
-        {#if collapsed.activity}
+        {#if shut.activity}
           <div id="activity-body" hidden aria-hidden="true"></div>
         {:else}
           <div class="card-body" id="activity-body">

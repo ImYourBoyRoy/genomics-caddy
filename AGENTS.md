@@ -993,7 +993,9 @@ or two lines read the same: a duplicate key throws and replaces the app with the
 `pnpm run audit:clinician-print` (headless Chrome, Letter and A4; needs Chrome and
 poppler's `pdfinfo`, otherwise it skips): empty 1 page, typical and heavy at most 2,
 the extreme case at most 3, every capped table must print its overflow note, and
-nothing may be cut silently. Change the page limits only on purpose. Chrome stands
+nothing may be cut silently. Change the page limits only on purpose. CI does not run
+this audit, so run it after changing the sheet, its fixtures or the wording of a row
+(a longer row once pushed the heavy case to 3 pages unnoticed). Chrome stands
 in for WebView2; WKWebView and WebKitGTK print through other engines. The consultation chat
 handoff (`aiExport.ts`) lists raw calls only for the findings it shows, labels
 assistant replies as AI-generated text, and must not carry informal or

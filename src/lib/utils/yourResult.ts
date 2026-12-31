@@ -23,7 +23,7 @@
  * - If the engine's count and the letters disagree in a way ploidy does not explain, no copy claim is made.
  *
  * It never guesses. Without a verified call or a single-letter effect allele it says only what the file shows, or
- * nothing. The genotype is the person's own data shown on their own screen; it is never put in exports here.
+ * nothing. The clinician sheet prints the copy phrase; the two-letter call is not put in exports from here.
  */
 
 export interface YourResultInput {

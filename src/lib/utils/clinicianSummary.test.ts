@@ -131,6 +131,22 @@ describe('clinician summary priority order', () => {
   });
 });
 
+describe('clinician summary copy counts', () => {
+  const called = (genotype: string, count: number) =>
+    marker({ rsid: 'rs-a', gene: 'G', effect_allele: 'A', normalized_genotype: genotype, user_genotype: genotype, effect_count: count });
+
+  it('tells a carrier from someone with two copies, on screen text and in Markdown', () => {
+    expect(summaryFor([called('AG', 1)]).priority[0].copies).toBe('1 copy of the A version');
+    const two = summaryFor([called('AA', 2)]);
+    expect(two.priority[0].copies).toBe('2 copies of the A version');
+    expect(renderClinicianSummaryMarkdown(two)).toContain('2 copies of the A version');
+  });
+
+  it('says so rather than guessing when the count cannot be determined', () => {
+    expect(summaryFor([marker({ rsid: 'rs-b' })]).priority[0].copies).toBe('Copy count not determined');
+  });
+});
+
 describe('clinician summary priority membership', () => {
   it('leads only with large-effect and confirmation findings, not common moderate or low-risk variants', () => {
     const summary = summaryFor([

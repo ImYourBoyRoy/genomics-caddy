@@ -7,6 +7,7 @@ import { isCommonAssociationMarker, isMedicineResponseMarker } from './findingSe
 import { countTiers, markerTier, tierEntries } from './exportTiers';
 import { groupGenomeWideConditionAssociations } from './genomewideConditionDiscovery';
 import { yourCopiesLabel } from './plainConditionCopy';
+import { describeYourResult } from './yourResult';
 import { clinicalActionabilityLabel, effectEvidenceLines } from './effectEvidence';
 import { describeFindingChanges, FINDING_CHANGES_CAVEAT } from './findingChanges';
 
@@ -24,6 +25,8 @@ export interface ClinicianPriorityFinding {
   gene: string;
   rsid: string;
   topic: string;
+  /** How many copies of the counted version this file shows, or that it could not be determined. */
+  copies: string;
   evidence: string;
   confirmation: string;
   limit: string;
@@ -195,6 +198,13 @@ function limitFor(marker: EvaluatedMarker): string {
   return first || 'Not a diagnosis';
 }
 
+export const CLINICIAN_COPIES_UNKNOWN = 'Copy count not determined';
+
+/** "1 copy of the A version": a carrier and someone with two copies are different conversations. Never a guess. */
+function copiesFor(marker: EvaluatedMarker): string {
+  return describeYourResult(marker)?.phrase || CLINICIAN_COPIES_UNKNOWN;
+}
+
 /** The most informative published effect size (two copies first), one line; empty when none is recorded. */
 function effectFor(marker: EvaluatedMarker): string {
   return effectEvidenceLines(marker.effect_evidence, 1, { compact: true })[0] ?? '';
@@ -241,13 +251,14 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
     .sort((a, b) => priorityRank(a.marker) - priorityRank(b.marker) || tierRank(a.marker) - tierRank(b.marker) || a.index - b.index)
     .map(({ marker }) => marker);
 
-  const merged = new Map<string, ClinicianPriorityFinding & { confirmations: string[] }>();
+  const merged = new Map<string, ClinicianPriorityFinding & { confirmations: string[]; counts: Set<string> }>();
   for (const marker of sorted) {
     const key = `${cleanText(marker.gene)}|${cleanText(marker.rsid)}`;
     const confirmations = splitList(confirmationFor(marker));
     const existing = merged.get(key);
     if (existing) {
       for (const item of confirmations) addDistinct(existing.confirmations, item);
+      existing.counts.add(copiesFor(marker));
       existing.effect ||= effectFor(marker);
       existing.actionability ||= clinicalActionabilityLabel(marker.clinical_actionability);
       continue;
@@ -256,6 +267,8 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
       gene: cleanText(marker.gene, 'Gene not recorded'),
       rsid: cleanText(marker.rsid, 'no rsID'),
       topic: cleanText(marker.variant_name, cleanText(marker.gene, 'Marker')),
+      copies: '',
+      counts: new Set([copiesFor(marker)]),
       evidence: getTierInfo(marker.evidence_tier).label,
       confirmation: '',
       limit: limitFor(marker),
@@ -264,7 +277,11 @@ function priorityFindings(report: GeneratedReport): { rows: ClinicianPriorityFin
       confirmations: confirmations.reduce<string[]>((list, item) => { addDistinct(list, item); return list; }, []),
     });
   }
-  const all = [...merged.values()].map(({ confirmations, ...row }) => ({ ...row, confirmation: summarizeConfirmations(confirmations) }));
+  const all = [...merged.values()].map(({ confirmations, counts, ...row }) => {
+    // Packs can count different versions at one marker; list each, and drop "not determined" when one of them did.
+    const known = [...counts].filter((count) => count !== CLINICIAN_COPIES_UNKNOWN);
+    return { ...row, copies: known.join('; ') || CLINICIAN_COPIES_UNKNOWN, confirmation: summarizeConfirmations(confirmations) };
+  });
   return { rows: all.slice(0, CLINICIAN_PRIORITY_LIMIT), total: all.length };
 }
 
@@ -609,8 +626,8 @@ export function renderClinicianSummaryMarkdown(summary: ClinicianSummary): strin
     const hasEffect = summary.priority.some((row) => row.effect);
     const hasActionability = summary.priority.some((row) => row.actionability);
     lines.push(...table(
-      ['Gene', 'Marker', 'Topic', 'Evidence', 'Suggested confirmation', 'Do not claim', ...(hasEffect ? ['Published effect size'] : []), ...(hasActionability ? ['Clinical actionability'] : [])],
-      summary.priority.map((row) => [row.gene, row.rsid, row.topic, row.evidence, row.confirmation, row.limit, ...(hasEffect ? [row.effect || '—'] : []), ...(hasActionability ? [row.actionability || '—'] : [])]),
+      ['Gene', 'Marker', 'Topic', 'This file shows', 'Evidence', 'Suggested confirmation', 'Do not claim', ...(hasEffect ? ['Published effect size'] : []), ...(hasActionability ? ['Clinical actionability'] : [])],
+      summary.priority.map((row) => [row.gene, row.rsid, row.topic, row.copies, row.evidence, row.confirmation, row.limit, ...(hasEffect ? [row.effect || '—'] : []), ...(hasActionability ? [row.actionability || '—'] : [])]),
     ));
     if (summary.priorityOverflow > 0) lines.push('', clinicianPriorityOverflowText(summary));
   }

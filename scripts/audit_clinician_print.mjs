@@ -72,6 +72,7 @@ function priorityRows(count) {
       gene: m.gene,
       rsid: m.rsid,
       topic: m.variant_name || m.gene,
+      copies: '1 copy of the T version (one copy, written twice)',
       evidence: 'Tier A: clinical guideline',
       confirmation: `${m.confirm_with.slice(0, 3).join('; ')}${m.confirm_with.length > 3 ? ` (+${m.confirm_with.length - 3} more in the full report)` : ''}`,
       limit: m.do_not_claim[0],

@@ -94,7 +94,7 @@
             <tr>
               <th scope="row"><strong>{row.gene}</strong><span class="cps-sub">{row.rsid}</span></th>
               <td>
-                {row.topic}
+                {row.topic} · <strong>{row.copies}</strong>
                 <span class="cps-sub"><span class="cps-label">Evidence:</span> {row.evidence}</span>
                 {#if row.effect}<span class="cps-sub"><span class="cps-label">Published effect:</span> {row.effect}</span>{/if}
               </td>
